@@ -1,0 +1,447 @@
+---
+// Seis áreas temáticas alineadas con src/config.ts (CATEGORIAS).
+// Visualizaciones SVG serenas en reposo que se animan suavemente al interactuar.
+import Icono from './Icono.astro';
+import { CATEGORIAS, type Categoria } from '../config';
+import { getArticulos } from '../lib/articulos';
+
+const articulos = await getArticulos();
+const contar = (c: Categoria) => articulos.filter((a) => a.data.categoria === c).length;
+
+const EJES: {
+  clave: Categoria;
+  texto: string;
+  viz: 'linea' | 'velas' | 'barras' | 'hemiciclo' | 'red' | 'balanza';
+}[] = [
+  {
+    clave: 'economia',
+    texto: 'Ciclos, inflación, mercado laboral y política monetaria explicados con claridad.',
+    viz: 'linea',
+  },
+  {
+    clave: 'finanzas',
+    texto: 'Tipos de interés, valoración, ahorro a largo plazo y mercados financieros.',
+    viz: 'velas',
+  },
+  {
+    clave: 'empresa',
+    texto: 'Emprender, gestionar y cumplir: aprendizajes construyendo Kontao desde dentro.',
+    viz: 'barras',
+  },
+  {
+    clave: 'politica',
+    texto: 'Decisiones públicas, presupuestos y los incentivos detrás de cada medida.',
+    viz: 'hemiciclo',
+  },
+  {
+    clave: 'sociedad',
+    texto: 'Vivienda, demografía y generaciones: la macroeconomía vista desde los hogares.',
+    viz: 'red',
+  },
+  {
+    clave: 'derecho',
+    texto: 'Fiscalidad, derecho mercantil y las reglas del juego que condicionan los números.',
+    viz: 'balanza',
+  },
+];
+
+// Escaños del hemiciclo en tres arcos concéntricos
+const escanos: { x: number; y: number; i: number }[] = [];
+[17, 25, 33].forEach((r, fila) => {
+  const n = 7 + fila * 3;
+  for (let k = 0; k < n; k++) {
+    const a = Math.PI - (k / (n - 1)) * Math.PI;
+    escanos.push({ x: 60 + r * Math.cos(a), y: 50 - r * Math.sin(a), i: escanos.length });
+  }
+});
+
+// Nodos para la red social
+const nodos = [
+  [22, 18], [54, 12], [88, 20], [38, 36], [70, 34], [98, 42], [20, 48], [56, 52], [86, 52],
+];
+const enlaces = [
+  [0, 1], [1, 2], [0, 3], [1, 3], [1, 4], [2, 4], [2, 5], [3, 6], [3, 7], [4, 7], [4, 8], [5, 8], [6, 7], [7, 8],
+];
+
+// Velas financieras para Finanzas
+const velas = [
+  { x: 18, top: 24, bot: 48, y: 30, h: 12, up: true },
+  { x: 35, top: 20, bot: 44, y: 26, h: 10, up: false },
+  { x: 52, top: 18, bot: 42, y: 23, h: 14, up: true },
+  { x: 69, top: 14, bot: 36, y: 19, h: 11, up: true },
+  { x: 86, top: 16, bot: 38, y: 22, h: 9, up: false },
+  { x: 103, top: 10, bot: 30, y: 14, h: 12, up: true },
+];
+---
+
+<div class="ejes">
+  {
+    EJES.map((e, i) => {
+      const n = contar(e.clave);
+      return (
+        <a class="eje panel foco revela" href={`/articulos/categoria/${e.clave}`} style={`--retraso:${i * 0.05}s`}>
+          <div class="eje__top">
+            <span class="eje__icono">
+              <Icono nombre={e.clave} />
+            </span>
+            <span class="eje__num">0{i + 1}</span>
+          </div>
+
+          <div class="eje__viz" aria-hidden="true">
+            {e.viz === 'linea' && (
+              <svg viewBox="0 0 120 58">
+                <line class="v-eje" x1="0" y1="50" x2="120" y2="50" />
+                <path class="v-area" d="M4 46 L20 40 L36 43 L52 30 L68 33 L84 20 L100 23 L114 11 V50 H4Z" />
+                <path class="v-traza" d="M4 46 L20 40 L36 43 L52 30 L68 33 L84 20 L100 23 L114 11" />
+                <circle class="v-punto" cx="114" cy="11" r="2.8" />
+              </svg>
+            )}
+            {e.viz === 'velas' && (
+              <svg viewBox="0 0 120 58">
+                <line class="v-eje" x1="6" y1="50" x2="114" y2="50" />
+                {velas.map((v, k) => (
+                  <g class="v-vela" style={`--k:${k}`}>
+                    <line class="v-mecha" x1={v.x} y1={v.top} x2={v.x} y2={v.bot} />
+                    <rect
+                      class={v.up ? 'v-cuerpo v-cuerpo--up' : 'v-cuerpo'}
+                      x={v.x - 4.5}
+                      y={v.y}
+                      width="9"
+                      height={v.h}
+                      rx="1.5"
+                    />
+                  </g>
+                ))}
+              </svg>
+            )}
+            {e.viz === 'barras' && (
+              <svg viewBox="0 0 120 58">
+                <line class="v-eje" x1="6" y1="50" x2="114" y2="50" />
+                {[14, 21, 18, 28, 25, 35, 41].map((h, k) => (
+                  <rect
+                    class={k >= 5 ? 'v-barra v-barra--on' : 'v-barra'}
+                    x={10 + k * 15}
+                    y={50 - h}
+                    width="9"
+                    height={h}
+                    rx="1.5"
+                    style={`--k:${k}`}
+                  />
+                ))}
+              </svg>
+            )}
+            {e.viz === 'hemiciclo' && (
+              <svg viewBox="0 0 120 58">
+                {escanos.map((s) => (
+                  <circle
+                    class={s.i % 3 === 0 ? 'v-escano v-escano--on' : 'v-escano'}
+                    cx={s.x.toFixed(1)}
+                    cy={s.y.toFixed(1)}
+                    r="2.3"
+                    style={`--k:${s.i}`}
+                  />
+                ))}
+              </svg>
+            )}
+            {e.viz === 'red' && (
+              <svg viewBox="0 0 120 58">
+                {enlaces.map(([a, b]) => (
+                  <line class="v-enlace" x1={nodos[a][0]} y1={nodos[a][1]} x2={nodos[b][0]} y2={nodos[b][1]} />
+                ))}
+                {nodos.map(([x, y], k) => (
+                  <circle class={k === 4 ? 'v-nodo v-nodo--on' : 'v-nodo'} cx={x} cy={y} r={k === 4 ? 3.5 : 2.2} />
+                ))}
+              </svg>
+            )}
+            {e.viz === 'balanza' && (
+              <svg viewBox="0 0 120 58">
+                <path class="v-tenue" d="M60 10v40M44 50h32" />
+                <g class="v-brazo">
+                  <path class="v-traza-fija" d="M28 17h64" />
+                  <path class="v-tenue" d="m28 17-9 18h18zM92 17l-9 18h18z" />
+                  <path class="v-plato" d="M17 35a11 5.5 0 0 0 22 0zM81 35a11 5.5 0 0 0 22 0z" />
+                </g>
+                <circle class="v-punto" cx="60" cy="11" r="2.6" />
+              </svg>
+            )}
+          </div>
+
+          <div class="eje__cuerpo">
+            <h3>{CATEGORIAS[e.clave]}</h3>
+            <p>{e.texto}</p>
+          </div>
+
+          <div class="eje__pie">
+            <span>{n === 0 ? 'Próximamente' : n === 1 ? '1 artículo' : `${n} artículos`}</span>
+            <span class="eje__flecha" aria-hidden="true">→</span>
+          </div>
+        </a>
+      );
+    })
+  }
+</div>
+
+<style>
+  .ejes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .eje {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.35rem;
+    text-decoration: none;
+  }
+  .eje:hover {
+    color: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  .eje__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .eje__icono {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease),
+      border-color 0.25s var(--ease);
+  }
+  .eje:hover .eje__icono {
+    background: var(--accent-soft);
+    border-color: var(--accent-mid);
+    color: var(--accent);
+  }
+  .eje__icono :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+  .eje__num {
+    font: 500 0.72rem/1 var(--mono);
+    color: var(--subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .eje__viz {
+    height: 5.5rem;
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    display: grid;
+    place-items: center;
+    padding-inline: 0.75rem;
+    overflow: hidden;
+  }
+  .eje__viz svg {
+    width: 88%;
+    height: 82%;
+    overflow: visible;
+  }
+
+  .eje__cuerpo {
+    flex: 1;
+  }
+  .eje h3 {
+    font-size: 1.18rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  .eje p {
+    margin-top: 0.45rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .eje__pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--rule);
+    font: 500 0.74rem/1 var(--mono);
+    color: var(--subtle);
+  }
+  .eje__flecha {
+    color: var(--muted);
+    transition:
+      transform 0.22s var(--ease),
+      color 0.22s var(--ease);
+  }
+  .eje:hover .eje__flecha {
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  /* ---------- Visualizaciones serenas con respuesta en hover ---------- */
+  .v-eje {
+    stroke: var(--rule-strong);
+    stroke-width: 1;
+  }
+  .v-traza,
+  .v-traza-fija {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .v-traza {
+    stroke-dasharray: 180;
+    stroke-dashoffset: 0;
+  }
+  .eje:hover .v-traza {
+    animation: dibuja 1.1s var(--ease);
+  }
+  .v-area {
+    fill: var(--accent-soft);
+  }
+  .v-punto {
+    fill: var(--accent);
+    transition: transform 0.25s var(--ease);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .eje:hover .v-punto {
+    transform: scale(1.25);
+  }
+
+  .v-mecha {
+    stroke: var(--subtle);
+    stroke-width: 1.2;
+  }
+  .v-cuerpo {
+    fill: var(--rule-strong);
+    transition: transform 0.35s var(--ease);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .v-cuerpo--up {
+    fill: var(--accent);
+  }
+  .eje:hover .v-vela {
+    animation: pulso-vela 0.6s var(--ease);
+    animation-delay: calc(var(--k) * 0.05s);
+  }
+
+  .v-barra {
+    fill: var(--rule-strong);
+    transform-box: fill-box;
+    transform-origin: bottom;
+    transition:
+      transform 0.4s var(--ease),
+      fill 0.25s var(--ease);
+  }
+  .v-barra--on {
+    fill: var(--accent);
+  }
+  .eje:hover .v-barra {
+    animation: crece 0.6s var(--ease);
+    animation-delay: calc(var(--k) * 0.04s);
+  }
+
+  .v-tenue {
+    fill: none;
+    stroke: var(--subtle);
+    stroke-width: 1.3;
+    stroke-linejoin: round;
+  }
+  .v-plato {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+    stroke-width: 1.4;
+  }
+  .v-brazo {
+    transform-origin: 60px 17px;
+    transition: transform 0.6s var(--ease);
+  }
+  .eje:hover .v-brazo {
+    animation: balancea 1.4s var(--ease);
+  }
+
+  .v-escano {
+    fill: var(--rule-strong);
+    transition: opacity 0.25s ease;
+  }
+  .v-escano--on {
+    fill: var(--accent);
+  }
+  .eje:hover .v-escano {
+    animation: escano 0.7s var(--ease);
+    animation-delay: calc(var(--k) * 0.018s);
+  }
+
+  .v-enlace {
+    stroke: var(--rule-strong);
+    stroke-width: 1;
+  }
+  .v-nodo {
+    fill: var(--subtle);
+    transition: fill 0.25s ease;
+  }
+  .v-nodo--on {
+    fill: var(--accent);
+  }
+  .eje:hover .v-nodo {
+    fill: var(--accent);
+  }
+
+  @keyframes dibuja {
+    from {
+      stroke-dashoffset: 180;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes pulso-vela {
+    50% {
+      transform: translateY(-2.5px);
+    }
+  }
+  @keyframes crece {
+    45% {
+      transform: scaleY(1.12);
+    }
+  }
+  @keyframes balancea {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    30% {
+      transform: rotate(-5.5deg);
+    }
+    70% {
+      transform: rotate(4deg);
+    }
+  }
+  @keyframes escano {
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  @media (max-width: 60rem) {
+    .ejes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 36rem) {
+    .ejes {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

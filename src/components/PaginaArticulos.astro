@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import ListaArticulos from './ListaArticulos.astro';
+import Icono from './Icono.astro';
+import { CATEGORIAS, type Categoria } from '../config';
+import { getArticulos } from '../lib/articulos';
+
+interface Props {
+  categoria?: Categoria;
+}
+const { categoria } = Astro.props;
+
+const todos = await getArticulos();
+const lista = categoria ? todos.filter((a) => a.data.categoria === categoria) : todos;
+const recuento = (c: Categoria) => todos.filter((a) => a.data.categoria === c).length;
+const titulo = categoria ? CATEGORIAS[categoria] : 'Artículos';
+---
+
+<Base titulo={titulo}>
+  <div class="contenedor">
+    <header class="cabeza-pagina">
+      <p class="etiqueta">
+        {categoria ? 'Categoría' : 'Archivo'} · {lista.length === 1 ? '1 texto' : `${lista.length} textos`}
+      </p>
+      <h1>{titulo}</h1>
+      <p>
+        {
+          categoria
+            ? `Artículos y notas en torno a ${CATEGORIAS[categoria].toLowerCase()}.`
+            : 'Ensayos y análisis sobre economía, finanzas, empresa, política, sociedad y derecho.'
+        }
+      </p>
+    </header>
+
+    <nav class="filtros" aria-label="Filtrar por categoría">
+      <div class="filtros__grupo">
+        <a href="/articulos" aria-current={!categoria ? 'page' : undefined}>
+          Todos <span>{todos.length}</span>
+        </a>
+        {
+          (Object.keys(CATEGORIAS) as Categoria[]).map((c) => (
+            <a href={`/articulos/categoria/${c}`} aria-current={categoria === c ? 'page' : undefined}>
+              <Icono nombre={c} />
+              {CATEGORIAS[c]} <span>{recuento(c)}</span>
+            </a>
+          ))
+        }
+      </div>
+      <button class="filtros__buscar" type="button" data-abre-buscador>
+        <Icono nombre="buscar" /> Buscar
+      </button>
+    </nav>
+
+    <div class="listado">
+      <ListaArticulos articulos={lista} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .filtros {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin-bottom: 2.25rem;
+  }
+  .filtros__grupo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .filtros a,
+  .filtros button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.48rem 0.9rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--surface);
+    text-decoration: none;
+    font: 500 0.86rem/1 var(--sans);
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      border-color 0.2s var(--ease),
+      background-color 0.2s var(--ease),
+      color 0.2s var(--ease);
+  }
+  .filtros :global(svg) {
+    width: 0.92rem;
+    height: 0.92rem;
+    color: var(--subtle);
+    transition: color 0.2s var(--ease);
+  }
+  .filtros a span {
+    font: 500 0.72rem/1 var(--mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--subtle);
+  }
+  .filtros a:hover,
+  .filtros button:hover {
+    border-color: var(--rule-strong);
+    color: var(--ink);
+  }
+  .filtros a:hover :global(svg),
+  .filtros button:hover :global(svg) {
+    color: var(--accent);
+  }
+  .filtros a[aria-current='page'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .filtros a[aria-current='page'] :global(svg),
+  .filtros a[aria-current='page'] span {
+    color: inherit;
+    opacity: 0.8;
+  }
+
+  .listado {
+    padding-bottom: clamp(3.5rem, 7vw, 5rem);
+  }
+</style>

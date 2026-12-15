@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import { TRAYECTORIA } from '../data/trayectoria';
+---
+
+<Base titulo="Trayectoria" descripcion="Formación, proyectos y experiencia laboral.">
+  <div class="contenedor">
+    <header class="cabeza-pagina">
+      <p class="etiqueta">Recorrido</p>
+      <h1>Trayectoria</h1>
+      <p>
+        Formación académica, proyectos propios y experiencia laboral. Para una vista sintética lista para descargar o
+        imprimir, consulta el <a href="/cv">CV</a>.
+      </p>
+    </header>
+
+    <div class="bloques">
+      {
+        TRAYECTORIA.map((bloque, idx) => (
+          <section class="bloque" aria-labelledby={`b-${idx}`}>
+            <div class="bloque__lado">
+              <p class="bloque__indice" aria-hidden="true">0{idx + 1}</p>
+              <h2 class="bloque__nombre" id={`b-${idx}`}>
+                {bloque.nombre}
+              </h2>
+              <p class="bloque__conteo">
+                {bloque.entradas.length === 1 ? '1 etapa' : `${bloque.entradas.length} etapas`}
+              </p>
+            </div>
+
+            <div class="linea" data-linea>
+              <div class="linea__eje" aria-hidden="true">
+                <div class="linea__relleno" />
+              </div>
+              <ol class="entradas">
+                {bloque.entradas.map((e, i) => (
+                  <li class="entrada panel foco revela" style={`--retraso:${i * 0.07}s`}>
+                    <span class="entrada__nodo" aria-hidden="true" />
+                    <div class="entrada__top">
+                      <p class="entrada__periodo">{e.periodo}</p>
+                      <p class="entrada__lugar">{e.lugar}</p>
+                    </div>
+                    <h3 class="entrada__titulo">
+                      {e.enlace ? (
+                        <a href={e.enlace} target="_blank" rel="noopener noreferrer">
+                          {e.titulo} <Icono nombre="externo" />
+                        </a>
+                      ) : (
+                        e.titulo
+                      )}
+                    </h3>
+                    {e.descripcion && <p class="entrada__desc">{e.descripcion}</p>}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Cada tramo de línea cronológica se ilumina progresivamente al hacer scroll
+  const lineas = [...document.querySelectorAll<HTMLElement>('[data-linea]')];
+  if (lineas.length) {
+    const actualizar = () => {
+      for (const linea of lineas) {
+        const relleno = linea.querySelector<HTMLElement>('.linea__relleno');
+        if (!relleno) continue;
+        const r = linea.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (innerHeight * 0.65 - r.top) / Math.max(1, r.height)));
+        relleno.style.transform = `scaleY(${p})`;
+      }
+    };
+    addEventListener('scroll', actualizar, { passive: true });
+    actualizar();
+  }
+</script>
+
+<style>
+  .bloques {
+    display: grid;
+    gap: clamp(3rem, 6vw, 4.5rem);
+    padding-bottom: clamp(4rem, 8vw, 6rem);
+  }
+
+  .bloque {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 1.5rem clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .bloque + .bloque {
+    padding-top: clamp(2.5rem, 5vw, 3.75rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .bloque__lado {
+    position: sticky;
+    top: 5.75rem;
+  }
+  .bloque__indice {
+    font: 500 0.72rem/1 var(--mono);
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+  .bloque__nombre {
+    margin-top: 0.55rem;
+    font-size: 1.45rem;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+  .bloque__conteo {
+    margin-top: 0.4rem;
+    font: 500 0.76rem/1 var(--mono);
+    color: var(--subtle);
+  }
+
+  .linea {
+    position: relative;
+    padding-left: 2.25rem;
+  }
+  .linea__eje {
+    position: absolute;
+    left: 0.45rem;
+    top: 0.55rem;
+    bottom: 0.55rem;
+    width: 1.5px;
+    background: var(--rule);
+  }
+  .linea__relleno {
+    height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  .entradas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .entrada {
+    padding: clamp(1.3rem, 2.5vw, 1.65rem);
+  }
+  .entrada__nodo {
+    position: absolute;
+    left: calc(-2.25rem + 0.45rem - 5px);
+    top: 1.6rem;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 0 4px var(--paper);
+    transition: background-color 0.2s var(--ease);
+  }
+  .entrada:hover .entrada__nodo {
+    background: var(--accent);
+  }
+
+  .entrada__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+  }
+  .entrada__periodo {
+    font: 500 0.76rem/1 var(--mono);
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .entrada__lugar {
+    font-size: 0.85rem;
+    color: var(--subtle);
+    font-weight: 500;
+  }
+
+  .entrada__titulo {
+    margin-top: 0.65rem;
+    font-size: clamp(1.18rem, 2vw, 1.35rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  .entrada__titulo a {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .entrada__titulo :global(svg) {
+    width: 0.85em;
+    height: 0.85em;
+    color: var(--accent);
+    transition: transform 0.2s var(--ease);
+  }
+  .entrada__titulo a:hover :global(svg) {
+    transform: translate(2px, -2px);
+  }
+
+  .entrada__desc {
+    margin-top: 0.75rem;
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    line-height: 1.62;
+    color: var(--muted);
+    max-width: 44rem;
+  }
+
+  @media (max-width: 56rem) {
+    .bloque {
+      grid-template-columns: 1fr;
+    }
+    .bloque__lado {
+      position: static;
+    }
+  }
+</style>

@@ -1,0 +1,211 @@
+---
+import Icono from './Icono.astro';
+import { CATEGORIAS } from '../config';
+import { formatFecha, minutosLectura, type Articulo } from '../lib/articulos';
+
+interface Props {
+  articulos: Articulo[];
+}
+const { articulos } = Astro.props;
+---
+
+{
+  articulos.length === 0 ? (
+    <div class="vacio panel">
+      <p class="etiqueta">Sin artículos todavía</p>
+      <p>
+        Todavía no hay publicaciones en esta categoría. Puedes explorar el resto de áreas o usar el buscador rápido.
+      </p>
+    </div>
+  ) : (
+    <ol class="lista">
+      {articulos.map((a, i) => (
+        <li class="tarjeta panel foco revela" style={`--retraso:${i * 0.05}s`}>
+          <div class="tarjeta__meta">
+            <a class="tarjeta__categoria" href={`/articulos/categoria/${a.data.categoria}`}>
+              <Icono nombre={a.data.categoria} />
+              {CATEGORIAS[a.data.categoria]}
+            </a>
+            <span class="tarjeta__fecha">
+              <time datetime={a.data.fecha.toISOString()}>{formatFecha(a.data.fecha)}</time>
+              <span aria-hidden="true">·</span>
+              {minutosLectura(a.body)} min
+            </span>
+          </div>
+
+          <h3 class="tarjeta__titulo">
+            <a href={`/articulos/${a.id}`}>{a.data.titulo}</a>
+            {a.data.borrador && <span class="borrador">Borrador</span>}
+          </h3>
+
+          <p class="tarjeta__resumen">{a.data.resumen}</p>
+
+          <div class="tarjeta__pie" aria-hidden="true">
+            <span>Leer artículo</span>
+            <span class="tarjeta__flecha">
+              <Icono nombre="flecha" />
+            </span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+<style>
+  .lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: clamp(1.35rem, 2.5vw, 1.75rem);
+  }
+  .tarjeta:hover {
+    transform: translateY(-2px);
+  }
+
+  .tarjeta__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font: 500 0.74rem/1 var(--mono);
+    color: var(--subtle);
+    font-variant-numeric: tabular-nums;
+  }
+  .tarjeta__fecha {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .tarjeta__categoria {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.32rem 0.65rem 0.32rem 0.52rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition:
+      background-color 0.2s var(--ease),
+      color 0.2s var(--ease);
+  }
+  .tarjeta__categoria:hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .tarjeta__categoria :global(svg) {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .tarjeta__titulo {
+    font-size: clamp(1.25rem, 2vw, 1.45rem);
+    font-weight: 650;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+  }
+  .tarjeta__titulo a {
+    text-decoration: none;
+    color: var(--ink);
+  }
+  /* Toda la tarjeta es clicable */
+  .tarjeta__titulo a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  .tarjeta:hover .tarjeta__titulo a {
+    color: var(--accent);
+  }
+
+  .tarjeta__resumen {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .tarjeta__pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.9rem;
+    margin-top: 0.25rem;
+    border-top: 1px solid var(--rule);
+    font: 500 0.78rem/1 var(--mono);
+    color: var(--subtle);
+    transition: color 0.2s var(--ease);
+  }
+  .tarjeta:hover .tarjeta__pie {
+    color: var(--ink);
+  }
+  .tarjeta__flecha {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    transition:
+      background-color 0.22s var(--ease),
+      border-color 0.22s var(--ease),
+      color 0.22s var(--ease),
+      transform 0.22s var(--ease);
+  }
+  .tarjeta__flecha :global(svg) {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+  .tarjeta:hover .tarjeta__flecha {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+    transform: translateX(3px);
+  }
+
+  .borrador {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.16rem 0.5rem;
+    border-radius: 999px;
+    border: 1px dashed var(--accent);
+    color: var(--accent);
+    font: 600 0.66rem var(--mono);
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  .vacio {
+    display: grid;
+    gap: 0.75rem;
+    padding: 2.25rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 48rem) {
+    .lista {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

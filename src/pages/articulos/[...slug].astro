@@ -1,0 +1,374 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icono from '../../components/Icono.astro';
+import { CATEGORIAS, SITE } from '../../config';
+import { getArticulos, formatFecha, minutosLectura, type Articulo } from '../../lib/articulos';
+
+export async function getStaticPaths() {
+  const articulos = await getArticulos();
+  // Ordenados del más reciente (0) al más antiguo (n-1):
+  // `masReciente` es i - 1; `masAntiguo` es i + 1
+  return articulos.map((a, i) => ({
+    params: { slug: a.id },
+    props: { articulo: a, masReciente: articulos[i - 1], masAntiguo: articulos[i + 1] },
+  }));
+}
+
+interface Props {
+  articulo: Articulo;
+  masReciente?: Articulo;
+  masAntiguo?: Articulo;
+}
+
+const { articulo, masReciente, masAntiguo } = Astro.props;
+const { Content, headings } = await render(articulo);
+const { titulo, resumen, fecha, categoria, borrador } = articulo.data;
+const indice = headings.filter((h) => h.depth === 2);
+---
+
+<Base titulo={titulo} descripcion={resumen}>
+  <div class="progreso" aria-hidden="true"></div>
+  <article class="contenedor">
+    <header class="cabeza">
+      <a class="volver no-print" href="/articulos">
+        <Icono nombre="volver" /> Volver a artículos
+      </a>
+      <p class="meta">
+        <a href={`/articulos/categoria/${categoria}`}>
+          <Icono nombre={categoria} />
+          {CATEGORIAS[categoria]}
+        </a>
+        <span>
+          <time datetime={fecha.toISOString()}>{formatFecha(fecha)}</time> · {minutosLectura(articulo.body)} min de
+          lectura
+        </span>
+      </p>
+      <h1>{titulo}</h1>
+      <p class="resumen">{resumen}</p>
+      {
+        borrador && (
+          <p class="aviso">
+            Borrador: solo visible en desarrollo local hasta retirar <code>borrador: true</code>.
+          </p>
+        )
+      }
+    </header>
+
+    <div class="cuerpo">
+      <div class="prosa">
+        <Content />
+      </div>
+      {
+        indice.length > 1 && (
+          <aside class="indice no-print" aria-labelledby="indice-titulo">
+            <p id="indice-titulo" class="indice__titulo">
+              En este artículo
+            </p>
+            <ol>
+              {indice.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`} data-seccion={h.slug}>
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        )
+      }
+    </div>
+
+    <footer class="firma">
+      <span class="firma__avatar" aria-hidden="true">LPI</span>
+      <p>
+        Escrito por <strong>{SITE.nombre}</strong>
+        <br />
+        <span>Derecho y ADE · {SITE.ciudad}</span>
+      </p>
+    </footer>
+
+    {
+      (masAntiguo || masReciente) && (
+        <nav class="vecinos" aria-label="Otros artículos">
+          {masAntiguo ? (
+            <a class="panel foco" href={`/articulos/${masAntiguo.id}`}>
+              <span>← Artículo anterior</span>
+              {masAntiguo.data.titulo}
+            </a>
+          ) : (
+            <span />
+          )}
+          {masReciente && (
+            <a class="panel foco vecinos__derecha" href={`/articulos/${masReciente.id}`}>
+              <span>Artículo más reciente →</span>
+              {masReciente.data.titulo}
+            </a>
+          )}
+        </nav>
+      )
+    }
+  </article>
+</Base>
+
+<script>
+  // Barra de progreso de lectura
+  const barra = document.querySelector<HTMLElement>('.progreso');
+  const cuerpo = document.querySelector<HTMLElement>('.cuerpo');
+  if (barra && cuerpo) {
+    const actualizar = () => {
+      const r = cuerpo.getBoundingClientRect();
+      const recorrido = Math.max(1, r.height - innerHeight * 0.55);
+      const p = Math.min(1, Math.max(0, -r.top / recorrido));
+      barra.style.transform = `scaleX(${p})`;
+    };
+    addEventListener('scroll', actualizar, { passive: true });
+    actualizar();
+  }
+
+  // Resalta en el índice la sección que se está leyendo
+  const enlaces = document.querySelectorAll<HTMLAnchorElement>('[data-seccion]');
+  if (enlaces.length) {
+    const obs = new IntersectionObserver(
+      (entradas) => {
+        for (const e of entradas) {
+          if (!e.isIntersecting) continue;
+          enlaces.forEach((a) => a.classList.toggle('actual', a.dataset.seccion === e.target.id));
+        }
+      },
+      { rootMargin: '-18% 0px -70% 0px' },
+    );
+    enlaces.forEach((a) => {
+      const h = document.getElementById(a.dataset.seccion!);
+      if (h) obs.observe(h);
+    });
+  }
+</script>
+
+<style>
+  .progreso {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    height: 2.5px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  article {
+    padding-bottom: clamp(3.5rem, 7vw, 5rem);
+  }
+
+  .cabeza {
+    max-width: 50rem;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) 2.5rem;
+  }
+  .volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 1.75rem;
+    font: 500 0.78rem/1 var(--mono);
+    color: var(--subtle);
+    text-decoration: none;
+  }
+  .volver:hover {
+    color: var(--ink);
+  }
+  .volver :global(svg) {
+    width: 0.9rem;
+    height: 0.9rem;
+    transition: transform 0.2s var(--ease);
+  }
+  .volver:hover :global(svg) {
+    transform: translateX(-3px);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    font: 500 0.76rem/1 var(--mono);
+    color: var(--subtle);
+    font-variant-numeric: tabular-nums;
+  }
+  .meta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.34rem 0.72rem 0.34rem 0.56rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .meta a:hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .meta :global(svg) {
+    width: 0.92rem;
+    height: 0.92rem;
+  }
+
+  h1 {
+    margin-top: 1.25rem;
+    font-size: clamp(2.15rem, 5.2vw, 3.6rem);
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+  .resumen {
+    margin-top: 1.25rem;
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 1.9vw, 1.35rem);
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: var(--read);
+  }
+  .aviso {
+    margin-top: 1.5rem;
+    padding: 0.85rem 1.05rem;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--accent);
+    background: var(--accent-soft);
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+
+  .cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, var(--read)) minmax(0, 15.5rem);
+    justify-content: space-between;
+    gap: 3rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 2.5rem;
+  }
+  .indice {
+    position: sticky;
+    top: 5.75rem;
+    align-self: start;
+  }
+  .indice__titulo {
+    font: 500 0.7rem/1 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--subtle);
+    margin-bottom: 1rem;
+  }
+  .indice ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--rule);
+    display: grid;
+    gap: 0.15rem;
+  }
+  .indice a {
+    display: block;
+    padding: 0.42rem 0 0.42rem 1rem;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.4;
+    text-decoration: none;
+    transition:
+      color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
+  }
+  .indice a:hover {
+    color: var(--ink);
+  }
+  .indice a.actual {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    font-weight: 500;
+  }
+
+  .firma {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: var(--read);
+    margin-top: 3.25rem;
+    padding-top: 1.65rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+  .firma__avatar {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--ink);
+    color: var(--paper);
+    font: 600 0.75rem/1 var(--mono);
+    letter-spacing: 0.04em;
+    flex: none;
+  }
+  .firma strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .firma span {
+    font-size: 0.86rem;
+    color: var(--subtle);
+  }
+
+  .vecinos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+    margin-top: 3rem;
+  }
+  .vecinos a {
+    display: block;
+    padding: 1.35rem 1.45rem;
+    text-decoration: none;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .vecinos a:hover {
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .vecinos a span {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: var(--subtle);
+    font: 500 0.72rem/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .vecinos__derecha {
+    text-align: right;
+  }
+
+  @media (max-width: 62rem) {
+    .cuerpo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .indice {
+      display: none;
+    }
+  }
+  @media (max-width: 40rem) {
+    .vecinos {
+      grid-template-columns: 1fr;
+    }
+    .vecinos__derecha {
+      text-align: left;
+    }
+  }
+</style>

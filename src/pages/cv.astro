@@ -1,0 +1,243 @@
+---
+import fs from 'node:fs';
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import { SITE } from '../config';
+import { CV } from '../data/cv';
+import { TRAYECTORIA } from '../data/trayectoria';
+
+// Si existe public/cv.pdf se ofrece descarga directa; si no, botón para imprimir / guardar como PDF
+const hayPdf = fs.existsSync('public/cv.pdf');
+const { email, linkedin } = SITE.enlaces;
+---
+
+<Base titulo="CV" descripcion={`Currículum de ${SITE.nombre}.`}>
+  <div class="contenedor">
+    <header class="cabeza-pagina cabeza">
+      <div>
+        <p class="etiqueta">Perfil profesional</p>
+        <h1>Currículum</h1>
+        <p>{CV.resumen}</p>
+      </div>
+      <div class="cabeza__acciones no-print">
+        {
+          hayPdf ? (
+            <a class="boton boton--lleno" href="/cv.pdf" download>
+              <Icono nombre="descarga" /> Descargar PDF
+            </a>
+          ) : (
+            <button class="boton boton--lleno" type="button" data-imprimir>
+              <Icono nombre="impresora" /> Imprimir / Guardar PDF
+            </button>
+          )
+        }
+        {
+          email && (
+            <a class="boton" href={`mailto:${email}`}>
+              Contactar
+            </a>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="hoja panel">
+      <div class="hoja__identidad">
+        <div>
+          <p class="hoja__nombre">{SITE.nombre}</p>
+          <p class="hoja__rol">Doble grado en Derecho y ADE · {SITE.ciudad}</p>
+        </div>
+        <div class="hoja__contacto">
+          {email && <a href={`mailto:${email}`}>{email}</a>}
+          {linkedin && (
+            <a href={linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          )}
+        </div>
+      </div>
+
+      {
+        TRAYECTORIA.map((bloque) => (
+          <section class="apartado revela">
+            <h2>{bloque.nombre}</h2>
+            <ul>
+              {bloque.entradas.map((e) => (
+                <li>
+                  <div class="linea">
+                    <strong>{e.titulo}</strong>
+                    <span class="periodo">{e.periodo}</span>
+                  </div>
+                  <p class="lugar">{e.lugar}</p>
+                  {e.descripcion && <p class="detalle">{e.descripcion}</p>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+
+      <section class="apartado revela">
+        <h2>Idiomas</h2>
+        <ul class="idiomas">
+          {
+            CV.idiomas.map((i) => (
+              <li>
+                <div class="linea">
+                  <strong>{i.idioma}</strong>
+                  <span class="periodo">{i.nivel}</span>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="apartado revela">
+        <h2>Competencias</h2>
+        <ul class="competencias">
+          {CV.competencias.map((c) => <li>{c}</li>)}
+        </ul>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  document.querySelector('[data-imprimir]')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .cabeza {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .cabeza__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .hoja {
+    margin-bottom: clamp(3.5rem, 7vw, 5rem);
+    padding: clamp(1.6rem, 4.5vw, 3.25rem);
+  }
+  .hoja__identidad {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.75rem;
+    margin-bottom: 2rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .hoja__nombre {
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .hoja__rol {
+    margin-top: 0.25rem;
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+  .hoja__contacto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font: 500 0.8rem/1 var(--mono);
+    color: var(--muted);
+  }
+  .hoja__contacto a {
+    text-decoration: none;
+  }
+
+  .apartado {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    gap: 0.75rem 2.25rem;
+  }
+  .apartado + .apartado {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  h2 {
+    font: 500 0.74rem/1.4 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: var(--accent);
+    padding-top: 0.25rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li + li {
+    margin-top: 1.25rem;
+  }
+
+  .linea {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    flex-wrap: wrap;
+  }
+  .linea strong {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 1.02rem;
+  }
+  .periodo {
+    color: var(--subtle);
+    font: 500 0.78rem/1 var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .lugar {
+    margin-top: 0.15rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .detalle {
+    margin-top: 0.45rem;
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 44rem;
+  }
+
+  .idiomas li + li {
+    margin-top: 0.7rem;
+  }
+
+  .competencias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .competencias li {
+    margin: 0;
+    padding: 0.42rem 0.85rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--paper);
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+
+  @media (max-width: 48rem) {
+    .apartado {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

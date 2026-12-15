@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+---
+
+<Base titulo="Página no encontrada">
+  <div class="contenedor nada">
+    <p class="codigo">404</p>
+    <p class="etiqueta">Ruta no encontrada</p>
+    <h1>Esta página no existe</h1>
+    <p class="texto">Puede que el enlace esté mal escrito o que el contenido haya cambiado de dirección.</p>
+    <div class="acciones">
+      <a class="boton boton--lleno" href="/">
+        Volver al inicio <Icono nombre="flecha" />
+      </a>
+      <a class="boton" href="/articulos">Explorar artículos</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .nada {
+    padding-block: clamp(4.5rem, 10vw, 7rem);
+  }
+  .codigo {
+    font: 650 clamp(5rem, 16vw, 10rem) / 0.9 var(--mono);
+    letter-spacing: -0.06em;
+    color: var(--rule-strong);
+    margin-bottom: 1.5rem;
+  }
+  h1 {
+    margin-top: 0.9rem;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+  }
+  .texto {
+    margin: 1rem 0 2rem;
+    max-width: 34rem;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.55;
+  }
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

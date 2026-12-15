@@ -1,0 +1,678 @@
+---
+import '../styles/global.css';
+import Icono from '../components/Icono.astro';
+import { SITE, CATEGORIAS, INDICADORES, INDICADORES_FECHA } from '../config';
+import { getArticulos } from '../lib/articulos';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+}
+
+const { titulo, descripcion = SITE.descripcion } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} — ${SITE.nombre}` : SITE.nombre;
+const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const nav = [
+  { href: '/', texto: 'Inicio' },
+  { href: '/trayectoria', texto: 'Trayectoria' },
+  { href: '/articulos', texto: 'Artículos' },
+  { href: '/cv', texto: 'CV' },
+];
+const activo = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(href));
+const { email, linkedin, github } = SITE.enlaces;
+
+const normaliza = (t: string) =>
+  t
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase();
+
+const busqueda = [
+  ...nav.map((n) => ({ href: n.href, texto: n.texto, tipo: 'Página', icono: 'flecha' })),
+  ...Object.entries(CATEGORIAS).map(([clave, nombre]) => ({
+    href: `/articulos/categoria/${clave}`,
+    texto: nombre,
+    tipo: 'Categoría',
+    icono: clave,
+  })),
+  ...(await getArticulos()).map((a) => ({
+    href: `/articulos/${a.id}`,
+    texto: a.data.titulo,
+    tipo: CATEGORIAS[a.data.categoria],
+    icono: a.data.categoria,
+    extra: a.data.resumen,
+  })),
+];
+const flecha = { sube: '▲', baja: '▼', igual: '•' };
+const anio = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta name="theme-color" content="#f2f1eb" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        const t = localStorage.getItem('tema');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.dataset.theme = t;
+        }
+        const oscuro =
+          t === 'dark' ||
+          (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', oscuro ? '#0f0f0e' : '#f2f1eb');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <div class="cinta" role="region" aria-label={`Indicadores económicos de referencia (${INDICADORES_FECHA})`}>
+      <div class="cinta__pista">
+        {
+          [0, 1].map((copia) => (
+            <ul class="cinta__lista" aria-hidden={copia === 1 ? 'true' : undefined}>
+              {INDICADORES.map((i) => (
+                <li>
+                  <span class="cinta__nombre">{i.nombre}</span>
+                  <span class="cinta__valor">{i.valor}</span>
+                  <span class={`cinta__tend cinta__tend--${i.tendencia}`} aria-hidden="true">
+                    {flecha[i.tendencia]}
+                  </span>
+                </li>
+              ))}
+              <li class="cinta__fecha">Ref. {INDICADORES_FECHA}</li>
+            </ul>
+          ))
+        }
+      </div>
+    </div>
+
+    <header class="cabecera">
+      <div class="contenedor cabecera__fila">
+        <a class="marca" href="/" aria-label={`${SITE.nombre}, inicio`}>
+          <span class="lp" aria-hidden="true"><b>lp</b><i></i></span>
+          <span class="marca__nombre">{SITE.nombre}</span>
+        </a>
+        <nav aria-label="Principal">
+          <ul class="nav">
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={activo(item.href) ? 'page' : undefined}>
+                    {item.texto}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <div class="herramientas">
+          <button class="icono-boton buscar" type="button" data-abre-buscador aria-label="Buscar (Ctrl + K)">
+            <Icono nombre="buscar" />
+            <span class="buscar__texto">Buscar</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <button
+            class="icono-boton"
+            type="button"
+            data-tema
+            aria-label="Cambiar entre tema claro y oscuro"
+            title="Cambiar tema"
+          >
+            <span class="sol"><Icono nombre="sol" /></span>
+            <span class="luna"><Icono nombre="luna" /></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">
+        <div class="pie__cuerpo">
+          <div class="pie__llamada">
+            <p class="etiqueta">Contacto</p>
+            <p class="pie__frase">¿Hablamos de economía, derecho o empresa?</p>
+            {
+              email && (
+                <a class="boton boton--lleno" href={`mailto:${email}`}>
+                  Escribir un correo <Icono nombre="flecha" />
+                </a>
+              )
+            }
+          </div>
+
+          <div class="pie__columnas">
+            <div>
+              <p class="pie__col-titulo">Secciones</p>
+              <ul class="pie__lista">
+                {nav.map((item) => <li><a href={item.href}>{item.texto}</a></li>)}
+              </ul>
+            </div>
+            <div>
+              <p class="pie__col-titulo">Canales</p>
+              <ul class="pie__lista">
+                {email && <li><a href={`mailto:${email}`}>Correo electrónico</a></li>}
+                {linkedin && (
+                  <li>
+                    <a href={linkedin} target="_blank" rel="noopener noreferrer">
+                      LinkedIn
+                    </a>
+                  </li>
+                )}
+                {github && (
+                  <li>
+                    <a href={github} target="_blank" rel="noopener noreferrer">
+                      GitHub
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="pie__fila">
+          <p class="pie__nombre">
+            {SITE.nombre}<span> · {SITE.ciudad}</span>
+          </p>
+          <p class="pie__meta">© {anio} · Derecho y Administración de Empresas</p>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="buscador" class="buscador" aria-label="Buscador">
+      <div class="buscador__campo">
+        <Icono nombre="buscar" />
+        <input type="search" placeholder="Busca artículos, categorías o páginas…" aria-label="Buscar" />
+        <kbd>Esc</kbd>
+      </div>
+      <div class="buscador__lista">
+        {
+          busqueda.map((b) => (
+            <a href={b.href} data-busca={normaliza(`${b.texto} ${b.tipo} ${b.extra ?? ''}`)}>
+              <Icono nombre={b.icono} />
+              <span class="buscador__texto">{b.texto}</span>
+              <span class="buscador__tipo">{b.tipo}</span>
+            </a>
+          ))
+        }
+        <p class="buscador__vacio" hidden>No se encontraron resultados.</p>
+      </div>
+      <div class="buscador__pie" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>↵</kbd> abrir</span>
+        <span><kbd>Esc</kbd> cerrar</span>
+      </div>
+    </dialog>
+
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>
+
+<style>
+  .saltar {
+    position: absolute;
+    left: -999px;
+    top: 0.5rem;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.55rem 1rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    z-index: 100;
+    text-decoration: none;
+  }
+  .saltar:focus {
+    left: 0.75rem;
+  }
+
+  /* ---------- Cinta de indicadores ---------- */
+  .cinta {
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+    font: 500 0.73rem/1 var(--mono);
+    font-variant-numeric: tabular-nums;
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+  .cinta__pista {
+    display: flex;
+    width: max-content;
+    animation: desliza 52s linear infinite;
+  }
+  .cinta:hover .cinta__pista {
+    animation-play-state: paused;
+  }
+  .cinta__lista {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .cinta__lista li {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+    padding: 0.55rem 1.35rem;
+    border-right: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  .cinta__nombre {
+    color: var(--subtle);
+    font-weight: 400;
+  }
+  .cinta__valor {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .cinta__tend {
+    font-size: 0.56rem;
+    line-height: 1;
+  }
+  .cinta__tend--sube {
+    color: var(--up);
+  }
+  .cinta__tend--baja {
+    color: var(--down);
+  }
+  .cinta__tend--igual {
+    color: var(--subtle);
+  }
+  .cinta__fecha {
+    color: var(--subtle);
+    font-weight: 400;
+  }
+  @keyframes desliza {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ---------- Cabecera ---------- */
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding-block: 0.75rem;
+    background: var(--glass);
+    backdrop-filter: blur(14px) saturate(1.25);
+    -webkit-backdrop-filter: blur(14px) saturate(1.25);
+    border-bottom: 1px solid var(--rule);
+    view-transition-name: cabecera;
+  }
+  .cabecera__fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.96rem;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .marca:hover {
+    color: var(--ink);
+  }
+  .marca:hover .lp i {
+    transform: translateX(-1.38rem);
+  }
+
+  .nav {
+    display: flex;
+    gap: 0.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.22rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--surface);
+  }
+  .nav a {
+    display: block;
+    padding: 0.38rem 0.9rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.89rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition:
+      color 0.2s var(--ease),
+      background-color 0.2s var(--ease);
+  }
+  .nav a:hover {
+    color: var(--ink);
+    background: var(--surface-2);
+  }
+  .nav a[aria-current='page'] {
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .herramientas {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+  }
+  .icono-boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 2.2rem;
+    min-width: 2.2rem;
+    justify-content: center;
+    padding-inline: 0.65rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--muted);
+    font: 500 0.82rem/1 var(--sans);
+    cursor: pointer;
+    transition:
+      border-color 0.2s var(--ease),
+      color 0.2s var(--ease),
+      background-color 0.2s var(--ease);
+  }
+  .icono-boton:hover {
+    border-color: var(--rule-strong);
+    color: var(--ink);
+    background: var(--surface-2);
+  }
+  .icono-boton :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+  .buscar__texto {
+    color: var(--subtle);
+    font-size: 0.82rem;
+  }
+  kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.14rem 0.34rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    font: 500 0.68rem/1 var(--mono);
+    color: var(--subtle);
+  }
+
+  /* En modo claro mostramos la luna (acción: ir a oscuro); en oscuro mostramos el sol (acción: ir a claro) */
+  .luna {
+    display: contents;
+  }
+  .sol {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .luna {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .sol {
+    display: contents;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .luna {
+      display: none;
+    }
+    :global(:root:not([data-theme='light'])) .sol {
+      display: contents;
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .buscar__texto {
+      display: none;
+    }
+    .marca__nombre {
+      font-size: 0.9rem;
+    }
+  }
+  @media (max-width: 38rem) {
+    .buscar kbd {
+      display: none;
+    }
+    .cabecera__fila {
+      flex-wrap: wrap;
+    }
+    nav {
+      order: 3;
+      width: 100%;
+    }
+    .nav {
+      justify-content: space-between;
+    }
+    .nav a {
+      padding: 0.38rem 0.7rem;
+      font-size: 0.86rem;
+    }
+  }
+
+  main {
+    min-height: 62vh;
+  }
+
+  /* ---------- Pie ---------- */
+  .pie {
+    border-top: 1px solid var(--rule);
+    background: var(--surface);
+    padding-block: clamp(3.5rem, 7vw, 5rem) 2.25rem;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+  .pie__cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4rem);
+    align-items: start;
+    padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .pie__llamada {
+    display: grid;
+    gap: 1.2rem;
+    justify-items: start;
+  }
+  .pie__frase {
+    max-width: 24ch;
+    color: var(--ink);
+    font-size: clamp(1.65rem, 3.8vw, 2.5rem);
+    font-weight: 650;
+    line-height: 1.08;
+    letter-spacing: -0.032em;
+  }
+  .pie__columnas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    padding-top: 0.25rem;
+  }
+  .pie__col-titulo {
+    font: 500 0.72rem/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--subtle);
+    margin-bottom: 1rem;
+  }
+  .pie__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .pie__lista a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.94rem;
+  }
+  .pie__lista a:hover {
+    color: var(--ink);
+  }
+  .pie__fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    flex-wrap: wrap;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+  }
+  .pie__nombre {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .pie__nombre span,
+  .pie__meta {
+    color: var(--subtle);
+  }
+
+  @media (max-width: 48rem) {
+    .pie__cuerpo {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- Buscador ---------- */
+  .buscador {
+    width: min(37rem, calc(100vw - 2rem));
+    margin: 12vh auto auto;
+    padding: 0;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  .buscador[open] {
+    animation: entra-dialogo 0.2s var(--ease);
+  }
+  @keyframes entra-dialogo {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.985);
+    }
+  }
+  .buscador::backdrop {
+    background: var(--backdrop);
+    backdrop-filter: blur(4px);
+  }
+  .buscador__campo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .buscador__campo :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--muted);
+    flex: none;
+  }
+  .buscador input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 1rem var(--sans);
+  }
+  .buscador input::placeholder {
+    color: var(--subtle);
+  }
+  .buscador input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .buscador__lista {
+    max-height: min(22rem, 56vh);
+    overflow-y: auto;
+    padding: 0.45rem;
+  }
+  .buscador__lista a {
+    display: grid;
+    grid-template-columns: 1.1rem 1fr auto;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--ink);
+    transition: background-color 0.15s ease;
+  }
+  .buscador__lista a[hidden] {
+    display: none;
+  }
+  .buscador__lista a :global(svg) {
+    width: 1.05rem;
+    height: 1.05rem;
+    color: var(--subtle);
+  }
+  .buscador__lista a[aria-selected='true'],
+  .buscador__lista a:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .buscador__lista a[aria-selected='true'] :global(svg) {
+    color: var(--accent);
+  }
+  .buscador__texto {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.95rem;
+  }
+  .buscador__tipo {
+    font: 500 0.68rem var(--mono);
+    color: var(--subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .buscador__vacio {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .buscador__pie {
+    display: flex;
+    gap: 1.1rem;
+    padding: 0.65rem 1.1rem;
+    border-top: 1px solid var(--rule);
+    background: var(--paper);
+    font: 0.72rem var(--mono);
+    color: var(--subtle);
+  }
+  .buscador__pie span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+</style>
