@@ -499,6 +499,20 @@ code {
   text-decoration-color: var(--accent-mid);
 }
 
+.prosa a:has(> img) {
+  display: block;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+.prosa a:has(> img)::after {
+  content: 'Toca para ampliar ↗';
+  display: block;
+  margin-top: 0.35rem;
+  font: 500 0.72rem/1 var(--mono, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted, #6b6a64);
+}
 .prosa a:hover {
   text-decoration-color: var(--accent);
 }

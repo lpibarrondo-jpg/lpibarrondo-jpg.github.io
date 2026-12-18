@@ -5,16 +5,16 @@ fecha: 2026-12-15
 categoria: economia
 ---
 
-En Madrid, quien compró un piso en 2019 y lo vende hoy paga de IRPF el 36 % de lo que de verdad ha ganado, no el 22 % que dice la ley. Quien lo compró en 2007 paga 27.832 € aun habiendo perdido poder adquisitivo. Y de 2021 a 2024, los ahorradores pagaron al menos 2.202 millones de euros de IRPF por intereses, en años en que el depósito medio perdió frente a la inflación.
+En Madrid, quien compró un piso en 2019 y lo vende hoy paga de IRPF el 36 % de lo que de verdad ha ganado, no el 22 % que dice la ley. Quien lo compró en 2007 paga 27.832 € aun habiendo perdido poder adquisitivo. Y de 2021 a 2024, los ahorradores pagaron unos 2.200 millones de euros de IRPF por intereses, en años en que el depósito medio perdió frente a la inflación.
 
 Todos los datos, el código y la metodología están en un [repositorio público](https://github.com/lpibarrondo-jpg/plusvalias-inflacion-datos), para que cualquiera pueda comprobarlos. Y si quieres saber cuánto te afecta a ti, **[haz la cuenta con tu propia casa en esta calculadora](/calculadora-plusvalias/)**: en un minuto ves qué parte de tu ganancia es inflación y cuánto IRPF pagarías por ella.
 
 **En cinco líneas**
 
 - Al vender un piso o unas acciones, o al cobrar intereses, el IRPF grava la ganancia en euros, sin descontar la inflación. Desde 2015 tampoco lo hace con los inmuebles, salvo en el País Vasco.
-- Con un piso comprado en un año normal (2013, 2016, 2019 o 2022) en una de las 15 mayores ciudades, el IRPF se lleva como mínimo el 26 % de la ganancia real, y en la ciudad típica entre el 30 % y el 38 %, no el 19-23 % que marca la escala. Quien compró en 2007 puede pagar habiendo perdido.
-- En bolsa, el IRPF nunca baja del 23 % de la ganancia real, compres el año que compres desde 1995. Con las Letras del Tesoro, en 31 de 41 subastas desde 2022 el ahorrador acabó perdiendo poder adquisitivo tras pagar.
-- De 2021 a 2024 se pagaron al menos 2.202 millones de IRPF por intereses en años en que el depósito medio perdía frente a la inflación, y 55 de cada 100 declaraciones con intereses son de rentas de 30.000 € o menos.
+- Con un piso comprado en un año normal (2013, 2016, 2019 o 2022) en una de las 15 mayores ciudades, con valores medios de tasación y sin exenciones, el IRPF se lleva como mínimo el 26 % de la ganancia real, y en la ciudad típica entre el 30 % y el 38 %, no el 19-23 % que marca la escala. Quien compró en 2007 puede pagar habiendo perdido.
+- En bolsa (IBEX 35 sin dividendos, invirtiendo cada mes del año de compra), el IRPF nunca baja del 23 % de la ganancia real, compres el año que compres desde 1995. Con las Letras del Tesoro, en 31 de 41 subastas desde 2022 el ahorrador acabó perdiendo poder adquisitivo tras pagar.
+- De 2021 a 2024 se pagaron unos 2.200 millones de IRPF por intereses (calculados al 19 %) en años en que el depósito medio perdía frente a la inflación, y 55 de cada 100 declaraciones con intereses son de rentas de 30.000 € o menos.
 - Es constitucional (STC 67/2023). Corregirlo exigiría descontar la inflación de la ganancia, no bajar los tipos.
 
 *Datos hasta septiembre de 2026 (vivienda: segundo trimestre de 2026). Cuando el artículo dice «hoy», se refiere a esas fechas, y las pérdidas y ganancias reales están en euros de 2026.*
@@ -29,7 +29,7 @@ Ese 41 % puede sorprender, porque en Madrid la vivienda se ha disparado. Es verd
 
 > **Gráfico 1.** Madrid: más del doble desde 2014, pero desde 2007 ha subido menos que los precios.
 
-![Valor de un piso medio en Madrid frente al precio de 2007 actualizado con el IPC](/articulos/el-impuesto-invisible/grafico-01.png)
+[![Valor de un piso medio en Madrid frente al precio de 2007 actualizado con el IPC](/articulos/el-impuesto-invisible/grafico-01.png)](/articulos/el-impuesto-invisible/grafico-01.png)
 
 Hacienda no lo ve así. El IRPF mira los euros, no lo que valen, y trata esos 125.878 € como ganancia. Factura: **27.832 € de IRPF por una venta en la que el vendedor sale perdiendo.**
 
@@ -39,7 +39,7 @@ No hace falta haber comprado en la burbuja. Si el mismo piso se compró en 2019 
 
 > **Gráfico 2.** Sobre el papel, el IRPF cobra un 19-23 %. Sobre lo que de verdad ganas, mucho más.
 
-![IRPF sobre la ganancia real en 15 ciudades según el año de compra](/articulos/el-impuesto-invisible/grafico-02.png)
+[![IRPF sobre la ganancia real en 15 ciudades según el año de compra](/articulos/el-impuesto-invisible/grafico-02.png)](/articulos/el-impuesto-invisible/grafico-02.png)
 
 El gráfico repite la cuenta en 15 grandes ciudades y para seis años de compra. Las casillas naranjas son ventas en las que el precio sube en euros pero menos que la inflación: el vendedor pierde y paga. Para quien compró en 2007 pasa en 11 de las 15 ciudades; en otras tres el piso vale hoy menos euros que entonces, así que no hay ganancia ni IRPF, y en Palma una ganancia real de apenas 1.265 € paga 21.560 €. Para quien compró en 2010, pasa en 10 de las 15. En el resto de casillas, el IRPF se lleva casi siempre entre un cuarto y la mitad de la ganancia real, con picos del 65 % al 93 %, muy por encima del tipo que dice la ley. Y para quien compró en 2013, 2016, 2019 o 2022, lejos de la burbuja, no baja del 26 % en ninguna de las 15 ciudades, cuando sobre el papel el tipo está entre el 21 % y el 23 %.
 
@@ -51,7 +51,7 @@ El problema es sencillo de explicar. Para calcular lo que ganas al vender, el IR
 
 > **Gráfico 3.** Lo que la inflación le ha hecho a 1.000 € guardados en enero de 2002.
 
-![Poder adquisitivo de 1.000 euros de enero de 2002](/articulos/el-impuesto-invisible/grafico-03.png)
+[![Poder adquisitivo de 1.000 euros de enero de 2002](/articulos/el-impuesto-invisible/grafico-03.png)](/articulos/el-impuesto-invisible/grafico-03.png)
 
 Mil euros de enero de 2002 compran hoy lo que 559 € compraban entonces. Si vendes algo por exactamente lo mismo que costó, ajustado por la inflación, no has ganado nada: solo has conservado tu dinero. Para Hacienda, en cambio, has ganado la diferencia en euros y pagas por ella.
 
@@ -66,13 +66,13 @@ No siempre fue así. Hasta 2014, la ley actualizaba el precio de compra de los i
 
 El caso de Madrid no es una excepción. Con el Índice de Precios de Vivienda del INE, la vivienda media comprada en 2007 vale hoy un 33,6 % más en euros en el conjunto de España, frente a una inflación del 47,1 %. En términos reales, vale un 9,2 % menos.
 
-> **Gráfico 4.** En 13 de 17 territorios de régimen común, quien compró en 2007 vende hoy con más euros y menos poder adquisitivo.
+> **Gráfico 4.** En 13 de los 17 territorios de régimen común, quien compró en 2007 vende hoy con más euros y menos poder adquisitivo.
 
-![Vivienda comprada en 2007 y vendida en 2026, por comunidad autónoma](/articulos/el-impuesto-invisible/grafico-04.png)
+[![Vivienda comprada en 2007 y vendida en 2026, por comunidad autónoma](/articulos/el-impuesto-invisible/grafico-04.png)](/articulos/el-impuesto-invisible/grafico-04.png)
 
-Con la vivienda media de cada territorio, en 13 de los 17 de régimen común pasa lo mismo: el precio sube en euros, pero menos que la inflación, y el IRPF grava como ganancia una operación en la que se pierde. Y no es una generación pequeña: en 2007 y 2008 se registraron 1.327.380 compraventas de vivienda, y la vivienda que se vende hoy llevaba de media 17,7 años con el mismo dueño en 2024, según los Registradores.
+Con la vivienda media de cada territorio, en 13 de los 17 de régimen común (todas las comunidades salvo País Vasco y Navarra, más Ceuta y Melilla) pasa lo mismo: el precio sube en euros, pero menos que la inflación, y el IRPF grava como ganancia una operación en la que se pierde. Y no es una generación pequeña: en 2007 y 2008 se registraron 1.327.380 compraventas de vivienda, y la vivienda que se vende hoy llevaba de media 17,7 años con el mismo dueño en 2024, según los Registradores.
 
-La misma operación en Álava no paga nada. Una vivienda de 200.000 € comprada en 2007 que haya evolucionado como la media nacional se vende hoy por 267.200 €. En régimen común paga 14.336 € de IRPF. En Álava, el precio de compra actualizado (297.800 €) supera al de venta: hay pérdida y la cuota es cero.
+Si el vendedor reside en Álava, la misma operación no paga nada: el IRPF que se aplica depende de dónde reside quien vende, no de dónde está el piso. Una vivienda de 200.000 € comprada en 2007 que haya evolucionado como la media nacional se vende hoy por 267.200 €. En régimen común paga 14.336 € de IRPF. Con el IRPF alavés, el precio de compra actualizado (297.800 €) supera al de venta: hay pérdida y la cuota es cero.
 
 ### ¿Y la exención por reinversión?
 
@@ -80,7 +80,7 @@ La objeción obvia es que casi nadie paga por vender su vivienda habitual: quien
 
 > **Gráfico 5.** La exención por reinversión salva al que sube de casa, no al que baja.
 
-![Exención por reinversión en vivienda habitual: IRPF según cuánto se reinvierte](/articulos/el-impuesto-invisible/grafico-05.png)
+[![Exención por reinversión en vivienda habitual: IRPF según cuánto se reinvierte](/articulos/el-impuesto-invisible/grafico-05.png)](/articulos/el-impuesto-invisible/grafico-05.png)
 
 Con la vivienda de 200.000 € comprada en 2007 y vendida por 267.200 €, el vendedor menor de 65 años paga:
 
@@ -101,7 +101,7 @@ Con las acciones pasa lo mismo, y aquí suele llegar la objeción de siempre: «
 
 > **Gráfico 6.** En bolsa, igual: no hace falta comprar en el pico.
 
-![IBEX 35: IRPF sobre la ganancia real según el año de compra](/articulos/el-impuesto-invisible/grafico-06.png)
+[![IBEX 35: IRPF sobre la ganancia real según el año de compra](/articulos/el-impuesto-invisible/grafico-06.png)](/articulos/el-impuesto-invisible/grafico-06.png)
 
 En cinco de esos treinta años (1998, 1999 y 2000, con la burbuja puntocom, y 2006 y 2007), el IRPF supera toda la ganancia real o se paga con pérdida real. Quien fue invirtiendo cada mes de 2007 gana un 31 % en euros, pierde un 13 % de poder adquisitivo (9.598 €) y paga 3.091 € de IRPF. En otros tres, 2001, 2005 y 2008, Hacienda se lleva más de la mitad de la ganancia real.
 
@@ -121,7 +121,7 @@ Entre 2022 y 2023, muchos ahorradores descubrieron las Letras del Tesoro: en el 
 
 > **Gráfico 7.** En 31 de 41 subastas de Letras a 12 meses, el ahorrador perdió poder adquisitivo tras pagar IRPF.
 
-![Letras del Tesoro a 12 meses: ganancia o pérdida real tras el IRPF en cada subasta](/articulos/el-impuesto-invisible/grafico-07.png)
+[![Letras del Tesoro a 12 meses: ganancia o pérdida real tras el IRPF en cada subasta](/articulos/el-impuesto-invisible/grafico-07.png)](/articulos/el-impuesto-invisible/grafico-07.png)
 
 He comparado cada subasta de Letras a 12 meses desde mayo de 2022, la primera con tipo positivo, con la inflación de su año de vida:
 
@@ -135,7 +135,7 @@ Hay una paradoja añadida: el Estado es a la vez quien paga el interés de la Le
 
 > **Gráfico 8.** Años en que tu depósito perdía dinero y aun así pagabas IRPF.
 
-![Rentabilidad real de los depósitos a un año, antes y después del IRPF](/articulos/el-impuesto-invisible/grafico-08.png)
+[![Rentabilidad real de los depósitos a un año, antes y después del IRPF](/articulos/el-impuesto-invisible/grafico-08.png)](/articulos/el-impuesto-invisible/grafico-08.png)
 
 Con los depósitos a un año pasa lo mismo, y desde hace mucho. De 2003 a 2025, en 13 de los 23 años el depósito medio ya perdía poder adquisitivo antes de impuestos, y el IRPF añadió otros 3. En 16 de 23 años, el ahorrador que confió en un depósito acabó con menos poder adquisitivo después de pagar a Hacienda. Este gráfico usa el tipo de los depósitos nuevos de cada año; en el agregado de más abajo uso el tipo medio de todos los depósitos vivos, que es lo que cobra de media el ahorro acumulado. Por eso las cifras de un mismo año no coinciden.
 
@@ -143,19 +143,19 @@ Con los depósitos a un año pasa lo mismo, y desde hace mucho. De 2003 a 2025, 
 
 Los casos individuales se pueden discutir. Las cifras agregadas, menos. La Agencia Tributaria publica cuántos intereses se declaran cada año en el IRPF.
 
-> **Gráfico 9.** 2021-2024: al menos 2.202 millones de IRPF por intereses, en años en que el depósito medio perdió frente a la inflación.
+> **Gráfico 9.** 2021-2024: unos 2.200 millones de IRPF por intereses, calculados al 19 %, en años en que el depósito medio perdió frente a la inflación.
 
-![Intereses declarados e IRPF pagado frente a la inflación, 2019-2024](/articulos/el-impuesto-invisible/grafico-09.png)
+[![Intereses declarados e IRPF pagado frente a la inflación, 2019-2024](/articulos/el-impuesto-invisible/grafico-09.png)](/articulos/el-impuesto-invisible/grafico-09.png)
 
-De 2021 a 2024, los declarantes ingresaron 11.591 millones de euros en intereses y Letras del Tesoro. Pagaron por ellos **al menos 2.202 millones de IRPF**. En esos cuatro años, el tipo medio de los depósitos a plazo de los hogares estuvo siempre por debajo de la inflación: un 0,07 % frente a un 8,4 % en 2022, un 1,11 % frente a un 3,5 % en 2023 y un 2,09 % frente a un 2,8 % en 2024. De media, ese dinero no hizo más que intentar compensar la subida de precios, y tributó como si fuera renta.
+De 2021 a 2024, los declarantes ingresaron 11.591 millones de euros en intereses y Letras del Tesoro. Al 19 %, el tipo más bajo de la escala del ahorro, eso supone **unos 2.200 millones de IRPF** (2.202 millones con la cuenta exacta). En esos cuatro años, el tipo medio de los depósitos a plazo de los hogares estuvo siempre por debajo de la inflación: un 0,07 % frente a un 8,4 % en 2022, un 1,11 % frente a un 3,5 % en 2023 y un 2,09 % frente a un 2,8 % en 2024. De media, ese dinero no hizo más que intentar compensar la subida de precios, y tributó como si fuera renta.
 
-La cifra es prudente: está calculada al 19 %, el tipo más bajo, y no incluye las retenciones de quienes no presentan declaración ni a los contribuyentes del País Vasco y Navarra. Tampoco significa que cada euro de esos intereses perdiera: algunas Letras de la segunda mitad de 2023 sí ganaron a la inflación. Lo que se puede afirmar es que, de media, el ahorro que paga intereses no ganó a la inflación y aun así pagó. En el gráfico, 2019 y 2020 aparecen solo como referencia: no entran en el total.
+Es una estimación, no un mínimo garantizado. Hay factores que la empujan hacia arriba: parte de esos intereses tributa al 21 % o al 23 %, y la cifra no incluye las retenciones de quienes no presentan declaración ni a los contribuyentes del País Vasco y Navarra. Y otros hacia abajo: el mínimo personal y familiar o la compensación de pérdidas pueden dejar la cuota de algunos ahorradores por debajo del 19 %. Tampoco significa que cada euro de esos intereses perdiera: algunas Letras de la segunda mitad de 2023 sí ganaron a la inflación. Lo que se puede afirmar es que, de media, el ahorro que paga intereses no ganó a la inflación y aun así pagó. En el gráfico, 2019 y 2020 aparecen solo como referencia: no entran en el total.
 
 ### Y en la vivienda
 
 > **Gráfico 10.** Estimación: entre el 48 % y el 87 % de las plusvalías inmobiliarias declaradas en 2024 sería inflación, según cuánto tiempo se tuvieron.
 
-![Estimación de la parte de las plusvalías inmobiliarias de 2024 que es inflación](/articulos/el-impuesto-invisible/grafico-10.png)
+[![Estimación de la parte de las plusvalías inmobiliarias de 2024 que es inflación](/articulos/el-impuesto-invisible/grafico-10.png)](/articulos/el-impuesto-invisible/grafico-10.png)
 
 En 2024 se declararon 13.178 millones de euros de ganancias por la venta de inmuebles sin exenciones. La Agencia Tributaria no publica cuánto tiempo se tuvieron, así que la parte que es inflación solo se puede estimar: entre el 48 % si se tuvieron 10 años y el 87 % con la tenencia media de 17,7 años que publicaron los Registradores para las ventas de 2024. Cada barra supone que todas las ventas tuvieron esa misma tenencia, y no descuenta las pérdidas que se compensan: es un rango orientativo, no una medición.
 
@@ -165,9 +165,9 @@ Es fácil pensar que esto solo afecta a quien tiene mucho dinero. Los datos de l
 
 > **Gráfico 11.** No es cosa de ricos: 55 de cada 100 declaraciones con intereses son de rentas de 30.000 € o menos.
 
-![Declaraciones con intereses por tramo de renta en 2024](/articulos/el-impuesto-invisible/grafico-11.png)
+[![Declaraciones con intereses por tramo de renta en 2024](/articulos/el-impuesto-invisible/grafico-11.png)](/articulos/el-impuesto-invisible/grafico-11.png)
 
-En 2024, 6,79 millones de declaraciones del IRPF incluyeron intereses de cuentas y depósitos. De ellas, 3,72 millones (el 54,7 %) eran de rentas totales de 30.000 € al año o menos. Es verdad que el dinero se concentra arriba: esas declaraciones solo suman el 26,5 % de los intereses. Pero la mayoría de quienes sufren este impuesto sobre la inflación son ahorradores normales. Solo en el tramo de 12.000 a 30.000 € de renta hay 2,06 millones de declaraciones, que pagaron al menos 184 millones de IRPF por sus intereses.
+En 2024, 6,79 millones de declaraciones del IRPF incluyeron intereses de cuentas y depósitos. De ellas, 3,72 millones (el 54,7 %) eran de rentas totales de 30.000 € al año o menos. Es verdad que el dinero se concentra arriba: esas declaraciones solo suman el 26,5 % de los intereses. Pero la mayoría de quienes sufren este impuesto sobre la inflación son ahorradores normales. Solo en el tramo de 12.000 a 30.000 € de renta hay 2,06 millones de declaraciones, que pagaron unos 184 millones de IRPF por sus intereses, calculados al 19 %.
 
 Un ejemplo con los datos medios de 2024: una pensionista con 20.000 € en un depósito a plazo.
 
@@ -178,7 +178,7 @@ Un ejemplo con los datos medios de 2024: una pensionista con 20.000 € en un de
 | Lo que se come la inflación (2,77 %) | 554 € |
 | **Resultado real** | **unos −215 €** |
 
-Pierde poder adquisitivo y, además, Hacienda le cobra por ello. Es una cuenta aproximada en euros corrientes; con la fórmula exacta, la pérdida es de 210 €. Por debajo de unos 12.000 € de renta, el mínimo personal puede reducir o anular el impuesto, así que el ejemplo vale para rentas por encima de ese nivel.
+Pierde poder adquisitivo y, además, Hacienda le cobra por ello. La cuenta está en euros de final de año, el mismo criterio que el resto del artículo; en euros de principios de año, la pérdida equivale a 210 €. Por debajo de unos 12.000 € de renta, el mínimo personal puede reducir o anular el impuesto, así que el ejemplo vale para rentas por encima de ese nivel.
 
 ## Qué dicen los tribunales
 
@@ -198,7 +198,7 @@ Hay dos formas de corregir el problema, y no arreglan lo mismo.
 
 > **Gráfico 12.** Actualizar la escala arregla poco; corregir la ganancia es lo que cambia la factura.
 
-![Qué arregla cada medida: actualizar la escala o descontar la inflación de la ganancia](/articulos/el-impuesto-invisible/grafico-12.png)
+[![Qué arregla cada medida: actualizar la escala o descontar la inflación de la ganancia](/articulos/el-impuesto-invisible/grafico-12.png)](/articulos/el-impuesto-invisible/grafico-12.png)
 
 Tomemos un piso comprado en 2002 por 150.000 € y vendido hoy por 295.946 €, un 0,5 % al año por encima de la inflación:
 
@@ -212,7 +212,7 @@ Actualizar la escala del ahorro, congelada en su primer tramo desde 2010, ahorra
 
 No es una idea exótica. España lo hacía con los inmuebles hasta 2014, los tres territorios del País Vasco lo siguen haciendo, y Portugal aplica coeficientes de devaluación monetaria a las plusvalías inmobiliarias. También hay países que lo abandonaron: Reino Unido congeló la actualización en 1998, la sustituyó por una reducción según los años de tenencia y en 2008 suprimió también esta.
 
-Hay dos objeciones serias que conviene responder. La primera: quien compró con hipoteca se benefició de la inflación, porque su deuda pesa menos en términos reales. Es cierto, pero el banco ya cobró por ello en los intereses, y el IRPF grava exactamente la misma plusvalía tanto si se compró al contado como con préstamo. La segunda: corregir la inflación no es gratis ni sencillo. Si se corrigen las ganancias, habría que decidir también qué hacer con las pérdidas y con los intereses de las deudas, que hoy tampoco se ajustan, y quienes lo aplican lo hacen con cautelas; en Portugal, por ejemplo, solo para bienes que se han tenido más de dos años.
+Hay dos objeciones serias. La primera: quien compró con hipoteca se benefició de la inflación, porque su deuda pesa menos en términos reales. Es cierto, y es una objeción que no se cierra del todo: el tipo de interés del préstamo ya incluía en parte la inflación esperada, pero el abaratamiento real de la deuda es un beneficio que existe y que no tributa. Lo que no cambia es que el IRPF grava exactamente la misma plusvalía tanto si se compró al contado como con préstamo: quien pagó al contado no tuvo ese beneficio y paga lo mismo. La segunda: corregir la inflación no es gratis ni sencillo. Si se corrigen las ganancias, habría que decidir también qué hacer con las pérdidas y con los intereses de las deudas, que hoy tampoco se ajustan, y quienes lo aplican lo hacen con cautelas; en Portugal, por ejemplo, solo para bienes que se han tenido más de dos años.
 
 Corregirlo tendría un coste, y hay que decirlo. Solo en inmuebles, el IRPF que habría correspondido en 2024 a la parte de las ganancias que es inflación se puede estimar entre 1.300 y 2.400 millones de euros, según los años de tenencia y sin descontar las pérdidas que se compensan. Es una estimación, no una recaudación medida. Para los intereses, la cifra no está calculada. La pregunta es si es razonable que esa recaudación salga de gravar ganancias que no existen.
 
@@ -234,7 +234,7 @@ Y si tienes una casa y piensas venderla algún día, haz la cuenta con tus propi
 - **Ganancia real:** la ganancia descontada la inflación, es decir, el precio de venta menos el precio de compra actualizado con el IPC. Es lo que de verdad aumenta tu capacidad de compra.
 - **Base del ahorro:** la parte del IRPF donde tributan las ganancias por vender bienes y los intereses, con su propia escala (del 19 % al 30 % en 2026).
 - **Coeficientes de actualización:** multiplicadores que se aplicaban al precio de compra de los inmuebles para descontar la inflación. Se suprimieron en 2015 en territorio común; el País Vasco los mantiene.
-- **Coeficientes de abatimiento:** reducción de la ganancia para bienes comprados antes del 31 de diciembre de 1994. Siguen vigentes, con un límite de 400.000 € de valor de venta acumulado.
+- **Coeficientes de abatimiento:** reducción de la ganancia para bienes comprados antes del 31 de diciembre de 1994. Siguen vigentes, con un límite de 400.000 € de valor de venta acumulado, y solo reducen la parte de la ganancia generada hasta el 19 de enero de 2006.
 - **Exención por reinversión:** si vendes tu vivienda habitual y reinviertes lo obtenido en otra en dos años, la ganancia no tributa; si reinviertes solo una parte, se exime la parte proporcional. Los mayores de 65 que venden su vivienda habitual están exentos.
 
 ## Metodología y fuentes
@@ -253,7 +253,7 @@ Cómo lo he calculado, en 30 segundos:
 - **Inflación:** IPC general del INE. En vivienda, el precio de compra se actualiza con la media del año de compra; en bolsa, Letras y depósitos, con el IPC de cada mes.
 - **Fechas de venta:** vivienda, segundo trimestre de 2026; bolsa, septiembre de 2026; Letras, subastas de mayo de 2022 a septiembre de 2025 (la última vence en septiembre de 2026); depósitos, hasta 2025.
 - **Ganancia real:** venta menos compra actualizada, en euros de la fecha de venta.
-- **Fuera del cálculo, salvo donde se indica:** gastos de compraventa, exenciones (reinversión y mayores de 65), coeficientes de abatimiento para compras anteriores a 1995, plusvalía municipal y compensación de pérdidas.
+- **Fuera del cálculo, salvo donde se indica:** gastos de compraventa, exenciones (reinversión y mayores de 65), coeficientes de abatimiento para compras anteriores a 1995, mejoras y amortizaciones, plusvalía municipal y compensación de pérdidas. Los tipos se calculan como si esa ganancia fuera la única renta del ahorro del año y el mínimo personal y familiar ya estuviera cubierto por otras rentas.
 - **Calculadora:** usa el IPC del mes que elijas, o la media de un año o de un trimestre, y calcula las exenciones por reinversión y por tener 65 años o más. Para reproducir los ejemplos de vivienda, elige «Todo el año» en la compra y «Abr-jun» de 2026 en la venta.
 
 En el repositorio, los scripts conservan su numeración interna; el README incluye una tabla con su equivalencia con los gráficos del artículo.
