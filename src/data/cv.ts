@@ -8,8 +8,10 @@ export const CV = {
     { idioma: 'Inglés', nivel: 'Indica tu nivel (p. ej. C1)' },
   ],
   competencias: [
-    'Derecho tributario: IRPF, IVA, Impuesto sobre Sociedades',
+    'Derecho tributario: IRPF, IVA e Impuesto sobre Sociedades',
     'Análisis de estados financieros',
-    'Añade aquí herramientas y programas (Excel, Python…)',
+    'Uso avanzado de IA generativa y automatización de procesos',
+    'Divulgación económica y fiscal para el público general',
+    'Presentaciones y pitch ante aceleradoras e inversores',
   ],
 };
