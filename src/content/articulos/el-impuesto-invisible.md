@@ -247,7 +247,7 @@ Este artículo hace la misma pregunta sobre la otra mitad del impuesto, la base 
 
 ## Metodología y fuentes
 
-Todos los datos proceden de fuentes oficiales y están descargados, con el código que genera cada cifra y cada gráfico, en el [repositorio público del artículo](https://github.com/lpibarrondo-jpg/plusvalias-inflacion-datos). Las cifras se han revisado varias veces de forma independiente, con ayuda de herramientas de inteligencia artificial; los informes y las correcciones aplicadas están en la carpeta «auditorias» del repositorio.
+Todos los datos proceden de fuentes oficiales y están descargados, con el código que genera cada cifra y cada gráfico, en el [repositorio público del artículo](https://github.com/lpibarrondo-jpg/plusvalias-inflacion-datos). La idea, el enfoque, las decisiones de método y la revisión final son míos. Para programar los cálculos, los gráficos y la calculadora, y para redactar y pulir el texto, me he apoyado en herramientas de inteligencia artificial (Claude). Las cifras han pasado además varias auditorías independientes, también con ayuda de IA (Gemini y Muse); los informes y las correcciones aplicadas están en la carpeta «auditorias» del repositorio.
 
 Supuestos principales, explicados con detalle en el repositorio:
 

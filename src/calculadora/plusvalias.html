@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Cuánto de tu plusvalía es inflación?</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+  // Dentro de la portada (iframe): sin enlace de vuelta y con los enlaces abriéndose en la página principal.
+  if (new URLSearchParams(location.search).has('embebida')) {
+    document.documentElement.classList.add('embebida');
+    addEventListener('DOMContentLoaded', () => document.querySelectorAll('a[href]').forEach((a) => { if (!a.target) a.target = '_top'; }));
+  }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -116,6 +123,9 @@ button.ghost { color: var(--ink); background: transparent; border: 1px solid var
 .firma { font: 500 11px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .volver { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
 .volver:hover { color: var(--infl); }
+.embebida .wrap > header, .embebida .wrap::before { display: none; }
+.embebida .wrap { padding-top: 20px; }
+.embebida body { background: transparent; }
 @media (prefers-reduced-motion: reduce) { .seg { transition: none; } }
 </style>
 </head>

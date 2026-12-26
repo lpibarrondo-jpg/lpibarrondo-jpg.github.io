@@ -23,6 +23,11 @@ const resumen = [
   { etiqueta: 'Base', valor: SITE.ciudad, detalle: 'España · Análisis y escritura' },
 ];
 
+const HERRAMIENTAS = [
+  { id: 'inflacion', nombre: 'Tu inflación personal', desc: 'Ajusta tu cesta de gasto y compárala con el IPC' },
+  { id: 'plusvalias', nombre: 'Plusvalía nominal y real', desc: 'Cuánto IRPF pagas por la inflación al vender tu casa' },
+];
+
 const palabras = ['números', 'mercados', 'impuestos', 'empresas', 'incentivos'];
 ---
 
@@ -56,7 +61,7 @@ const palabras = ['números', 'mercados', 'impuestos', 'empresas', 'incentivos']
           <a class="boton boton--lleno" href="/articulos">
             Leer artículos <Icono nombre="flecha" />
           </a>
-          <a class="boton" href="#calculadora">Calcular mi inflación</a>
+          <a class="boton" href="#herramientas">Herramientas</a>
         </div>
       </div>
 
@@ -111,23 +116,65 @@ const palabras = ['números', 'mercados', 'impuestos', 'empresas', 'incentivos']
     </div>
   </section>
 
-  <section class="seccion" id="calculadora" aria-labelledby="calc-titulo">
+  <section class="seccion" id="herramientas" aria-labelledby="herr-titulo">
     <div class="contenedor">
       <div class="seccion__cabecera revela">
         <div>
           <p class="etiqueta etiqueta--num">
-            <span class="etiqueta__indice">02 /</span> Herramienta interactiva
+            <span class="etiqueta__indice">02 /</span> Herramientas interactivas
           </p>
-          <h2 id="calc-titulo" class="seccion__titulo">¿Cuál es tu inflación real?</h2>
-          <p class="seccion__sub">
-            El IPC mide una cesta media que casi nadie compra exactamente. Calcula la tuya y comprueba su impacto a
-            largo plazo.
-          </p>
+          <h2 id="herr-titulo" class="seccion__titulo">Haz tus propias cuentas</h2>
+          <p class="seccion__sub">Elige una herramienta. Todas funcionan en tu navegador: no se guarda ningún dato.</p>
         </div>
-        <a class="enlace-discreto" href="/articulos/el-impuesto-invisible">Cómo grava Hacienda la inflación →</a>
       </div>
-      <div class="revela">
-        <Calculadora />
+
+      <div class="herr revela">
+        <div class="herr__selector" role="tablist" aria-label="Herramientas">
+          {
+            HERRAMIENTAS.map((h, i) => (
+              <button
+                class="herr__opcion"
+                type="button"
+                role="tab"
+                id={`tab-${h.id}`}
+                aria-controls={`panel-${h.id}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+                data-herramienta={h.id}
+              >
+                <span class="herr__num">0{i + 1}</span>
+                <span class="herr__textos">
+                  <span class="herr__nombre">{h.nombre}</span>
+                  <span class="herr__desc">{h.desc}</span>
+                </span>
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="herr__panel" role="tabpanel" id="panel-inflacion" aria-labelledby="tab-inflacion">
+          <div class="herr__cabecera">
+            <h3 id="calculadora">¿Cuál es tu inflación real?</h3>
+            <p>El IPC mide una cesta media que casi nadie compra exactamente. Calcula la tuya y comprueba su impacto a largo plazo.</p>
+          </div>
+          <Calculadora />
+        </div>
+
+        <div class="herr__panel" role="tabpanel" id="panel-plusvalias" aria-labelledby="tab-plusvalias" hidden>
+          <div class="herr__cabecera">
+            <h3 id="plusvalias">¿Cuánto de tu plusvalía es inflación?</h3>
+            <p>
+              Compara la ganancia nominal que ve Hacienda con la ganancia real de la venta de una vivienda, y cuánto IRPF
+              pagas por la parte que solo es inflación.
+              <a class="enlace-discreto" href="/calculadora-plusvalias/">Abrir a pantalla completa →</a>
+            </p>
+          </div>
+          <iframe
+            class="herr__marco"
+            title="Calculadora de plusvalías e inflación"
+            data-src="/calculadora-plusvalias/?embebida=1"
+            loading="lazy"></iframe>
+        </div>
       </div>
     </div>
   </section>
@@ -377,4 +424,138 @@ const palabras = ['números', 'mercados', 'impuestos', 'empresas', 'incentivos']
       border-bottom: 0;
     }
   }
+
+  .herr {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .herr__selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.75rem;
+  }
+  .herr__opcion {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    text-align: left;
+    padding: 1rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .herr__opcion:hover {
+    border-color: var(--ink);
+  }
+  .herr__opcion[aria-selected='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .herr__opcion:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .herr__num {
+    font: 600 0.75rem/1.6 var(--mono);
+    color: var(--accent);
+  }
+  .herr__textos {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .herr__nombre {
+    font-weight: 750;
+    font-size: 1.02rem;
+    letter-spacing: -0.01em;
+  }
+  .herr__desc {
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .herr__opcion[aria-selected='true'] .herr__desc {
+    color: var(--rule-strong);
+  }
+  .herr__cabecera {
+    margin-bottom: 1rem;
+  }
+  .herr__cabecera h3 {
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    scroll-margin-top: 6rem;
+  }
+  .herr__cabecera p {
+    margin-top: 0.4rem;
+    max-width: 44rem;
+    color: var(--muted);
+  }
+  .herr__marco {
+    display: block;
+    width: 100%;
+    min-height: 60rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
 </style>
+
+<script>
+  const opciones = [...document.querySelectorAll<HTMLButtonElement>('[data-herramienta]')];
+  const marco = document.querySelector<HTMLIFrameElement>('.herr__marco');
+
+  function ajustarMarco() {
+    if (!marco) return;
+    try {
+      const doc = marco.contentDocument;
+      if (doc?.documentElement) marco.style.height = doc.documentElement.scrollHeight + 'px';
+    } catch {
+      /* mismo origen: no debería fallar */
+    }
+  }
+
+  marco?.addEventListener('load', () => {
+    ajustarMarco();
+    try {
+      const doc = marco.contentDocument;
+      if (doc) new ResizeObserver(ajustarMarco).observe(doc.documentElement);
+    } catch {
+      /* sin ajuste automático */
+    }
+  });
+
+  function elegir(id: string, foco = false) {
+    for (const b of opciones) {
+      const activa = b.dataset.herramienta === id;
+      b.setAttribute('aria-selected', String(activa));
+      b.tabIndex = activa ? 0 : -1;
+      const panel = document.getElementById(`panel-${b.dataset.herramienta}`);
+      if (panel) panel.hidden = !activa;
+      if (activa && foco) b.focus();
+    }
+    if (id === 'plusvalias' && marco && !marco.src) marco.src = marco.dataset.src || '';
+  }
+
+  opciones.forEach((b, i) => {
+    b.addEventListener('click', () => {
+      elegir(b.dataset.herramienta!);
+      history.replaceState(null, '', `#${b.dataset.herramienta}`);
+    });
+    b.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const siguiente = opciones[(i + (e.key === 'ArrowRight' ? 1 : opciones.length - 1)) % opciones.length];
+      elegir(siguiente.dataset.herramienta!, true);
+    });
+  });
+
+  // Enlaces directos: /#plusvalias abre esa herramienta; /#calculadora, la de inflación.
+  const hash = location.hash.replace('#', '');
+  if (hash === 'plusvalias') {
+    elegir('plusvalias');
+    document.getElementById('herramientas')?.scrollIntoView();
+  }
+</script>

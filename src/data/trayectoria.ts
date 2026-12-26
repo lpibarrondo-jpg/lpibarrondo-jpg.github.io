@@ -41,10 +41,10 @@ export const TRAYECTORIA: Bloque[] = [
       },
       {
         periodo: '2026 – actualidad',
-        titulo: 'Laboratorio de trading cuantitativo',
+        titulo: 'Finanzas personales y herramientas cuantitativas',
         lugar: 'Proyecto personal',
         descripcion:
-          'Backtesting y análisis de estrategias sobre oro, EUR/USD y ETF UCITS, con reglas de operativa al contado y sin apalancamiento.',
+          'Gestiono mis propias finanzas personales y, para ello, desarrollo herramientas tecnológicas aplicadas a ese ámbito: análisis de estrategias con métodos cuantitativos, backtesting y medición de riesgos.',
       },
     ],
   },
