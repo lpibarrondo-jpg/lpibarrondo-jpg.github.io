@@ -9,7 +9,7 @@ export const SITE = {
   // Deja un enlace vacío ('') para ocultarlo
   enlaces: {
     email: 'lpibarrondo@gmail.com',
-    linkedin: 'https://www.linkedin.com/in/tu-perfil',
+    linkedin: 'https://www.linkedin.com/in/luis-p%C3%A9rez-ibarrondo-817647236/',
     github: '',
   },
 };
