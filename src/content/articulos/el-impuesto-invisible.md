@@ -228,6 +228,14 @@ No hay respuestas obligatorias. Pero hacerse estas preguntas es el primer paso p
 
 Y si tienes una casa y piensas venderla algún día, haz la cuenta con tus propias cifras: **[calculadora de plusvalías e inflación](/calculadora-plusvalias/)**.
 
+## De dónde nace este estudio
+
+Este estudio está inspirado en la magnífica labor de investigación y divulgación de Jon González ([@Jongonzlz](https://x.com/Jongonzlz) en X y su blog [La Promesa Generacional](https://lapromesageneracional.substack.com/)). Ingeniero de formación, lleva años explicando con datos la «progresividad en frío»: como los tramos del IRPF sobre los salarios no se actualizan con la inflación, una subida de sueldo que solo compensa la subida de precios tributa como si fuera renta nueva. Y quienes más lo notan son los salarios bajos, los que están justo por encima del salario mínimo.
+
+Uno de sus ejemplos lo resume bien. Según sus cálculos, un sueldo bruto de 18.000 € paga en 2026 unos 624 € de IRPF; el mismo poder adquisitivo en 2019, 14.290 €, pagaba 157 €. Es decir, casi cuatro veces más por el mismo nivel de vida.
+
+Este artículo hace la misma pregunta sobre la otra mitad del impuesto, la base del ahorro: si no se descuenta la inflación, ¿cuánto se paga por ganancias que no existen? Cualquier error es responsabilidad mía.
+
 ## Glosario mínimo
 
 - **Ganancia nominal (en euros):** precio de venta menos precio de compra, cada uno en euros de su momento. Es la que grava el IRPF.
