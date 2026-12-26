@@ -4,43 +4,56 @@
 import Icono from './Icono.astro';
 import { CATEGORIAS, type Categoria } from '../config';
 import { getArticulos } from '../lib/articulos';
+import { type Lang, CATEGORIAS_EN, urlCategoria } from '../i18n';
 
-const articulos = await getArticulos();
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'es' } = Astro.props;
+const en = lang === 'en';
+const articulos = await getArticulos(lang);
 const contar = (c: Categoria) => articulos.filter((a) => a.data.categoria === c).length;
 
 const EJES: {
   clave: Categoria;
   texto: string;
+  textoEn: string;
   viz: 'linea' | 'velas' | 'barras' | 'hemiciclo' | 'red' | 'balanza';
 }[] = [
   {
     clave: 'economia',
     texto: 'Ciclos, inflación, mercado laboral y política monetaria explicados con claridad.',
+    textoEn: 'Business cycles, inflation, the labour market and monetary policy, explained clearly.',
     viz: 'linea',
   },
   {
     clave: 'finanzas',
     texto: 'Tipos de interés, valoración, ahorro a largo plazo y mercados financieros.',
+    textoEn: 'Interest rates, valuation, long-term saving and financial markets.',
     viz: 'velas',
   },
   {
     clave: 'empresa',
     texto: 'Emprender, gestionar y cumplir: aprendizajes construyendo Kontao desde dentro.',
+    textoEn: 'Starting, running and complying: lessons from building Kontao from the inside.',
     viz: 'barras',
   },
   {
     clave: 'politica',
     texto: 'Decisiones públicas, presupuestos y los incentivos detrás de cada medida.',
+    textoEn: 'Public decisions, budgets and the incentives behind each measure.',
     viz: 'hemiciclo',
   },
   {
     clave: 'sociedad',
     texto: 'Vivienda, demografía y generaciones: la macroeconomía vista desde los hogares.',
+    textoEn: 'Housing, demographics and generations: macroeconomics seen from the household.',
     viz: 'red',
   },
   {
     clave: 'derecho',
     texto: 'Fiscalidad, derecho mercantil y las reglas del juego que condicionan los números.',
+    textoEn: 'Taxation, commercial law and the rules of the game behind the numbers.',
     viz: 'balanza',
   },
 ];
@@ -79,7 +92,7 @@ const velas = [
     EJES.map((e, i) => {
       const n = contar(e.clave);
       return (
-        <a class="eje panel foco revela" href={`/articulos/categoria/${e.clave}`} style={`--retraso:${i * 0.05}s`}>
+        <a class="eje panel foco revela" href={urlCategoria(e.clave, lang)} style={`--retraso:${i * 0.05}s`}>
           <div class="eje__top">
             <span class="eje__icono">
               <Icono nombre={e.clave} />
@@ -167,12 +180,16 @@ const velas = [
           </div>
 
           <div class="eje__cuerpo">
-            <h3>{CATEGORIAS[e.clave]}</h3>
-            <p>{e.texto}</p>
+            <h3>{en ? CATEGORIAS_EN[e.clave] : CATEGORIAS[e.clave]}</h3>
+            <p>{en ? e.textoEn : e.texto}</p>
           </div>
 
           <div class="eje__pie">
-            <span>{n === 0 ? 'Próximamente' : n === 1 ? '1 artículo' : `${n} artículos`}</span>
+            <span>
+              {en
+                ? n === 0 ? 'Coming soon' : n === 1 ? '1 article' : `${n} articles`
+                : n === 0 ? 'Próximamente' : n === 1 ? '1 artículo' : `${n} artículos`}
+            </span>
             <span class="eje__flecha" aria-hidden="true">→</span>
           </div>
         </a>

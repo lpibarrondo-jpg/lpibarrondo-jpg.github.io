@@ -2,19 +2,25 @@
 import Icono from './Icono.astro';
 import { CATEGORIAS } from '../config';
 import { formatFecha, minutosLectura, type Articulo } from '../lib/articulos';
+import { type Lang, textos, CATEGORIAS_EN, urlCategoria, urlArticulo } from '../i18n';
 
 interface Props {
   articulos: Articulo[];
+  lang?: Lang;
 }
-const { articulos } = Astro.props;
+const { articulos, lang = 'es' } = Astro.props;
+const tx = textos(lang);
 ---
 
 {
   articulos.length === 0 ? (
     <div class="vacio panel">
-      <p class="etiqueta">Sin artículos todavía</p>
+      <p class="etiqueta">{tx('Sin artículos todavía', 'No articles yet')}</p>
       <p>
-        Todavía no hay publicaciones en esta categoría. Puedes explorar el resto de áreas o usar el buscador rápido.
+        {tx(
+          'Todavía no hay publicaciones en esta categoría. Puedes explorar el resto de áreas o usar el buscador rápido.',
+          'There is nothing published in this category yet. You can explore the other areas or use the quick search.',
+        )}
       </p>
     </div>
   ) : (
@@ -22,26 +28,26 @@ const { articulos } = Astro.props;
       {articulos.map((a, i) => (
         <li class="tarjeta panel foco revela" style={`--retraso:${i * 0.05}s`}>
           <div class="tarjeta__meta">
-            <a class="tarjeta__categoria" href={`/articulos/categoria/${a.data.categoria}`}>
+            <a class="tarjeta__categoria" href={urlCategoria(a.data.categoria, lang)}>
               <Icono nombre={a.data.categoria} />
-              {CATEGORIAS[a.data.categoria]}
+              {lang === 'en' ? CATEGORIAS_EN[a.data.categoria] : CATEGORIAS[a.data.categoria]}
             </a>
             <span class="tarjeta__fecha">
-              <time datetime={a.data.fecha.toISOString()}>{formatFecha(a.data.fecha)}</time>
+              <time datetime={a.data.fecha.toISOString()}>{formatFecha(a.data.fecha, lang)}</time>
               <span aria-hidden="true">·</span>
               {minutosLectura(a.body)} min
             </span>
           </div>
 
           <h3 class="tarjeta__titulo">
-            <a href={`/articulos/${a.id}`}>{a.data.titulo}</a>
-            {a.data.borrador && <span class="borrador">Borrador</span>}
+            <a href={urlArticulo(a.id, lang)}>{a.data.titulo}</a>
+            {a.data.borrador && <span class="borrador">{tx('Borrador', 'Draft')}</span>}
           </h3>
 
           <p class="tarjeta__resumen">{a.data.resumen}</p>
 
           <div class="tarjeta__pie" aria-hidden="true">
-            <span>Leer artículo</span>
+            <span>{tx('Leer artículo', 'Read article')}</span>
             <span class="tarjeta__flecha">
               <Icono nombre="flecha" />
             </span>

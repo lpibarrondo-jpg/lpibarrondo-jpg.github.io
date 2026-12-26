@@ -1,32 +1,44 @@
 ---
 // Calculadora de inflación personal. Los datos de la cesta están en src/config.ts (CESTA).
 import { CESTA } from '../config';
+import { type Lang, textos } from '../i18n';
 
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'es' } = Astro.props;
+const en = lang === 'en';
+const tx = textos(lang);
 const ipc = CESTA.reduce((s, g) => s + (g.peso * g.subida) / 100, 0);
-const fmt = (n: number) => n.toFixed(1).replace('.', ',');
+const fmt = (n: number) => (en ? n.toFixed(1) : n.toFixed(1).replace('.', ','));
+const pc = en ? '%' : ' %';
+const cesta = CESTA.map((g) => ({ grupo: en ? g.grupoEn : g.grupo, peso: g.peso, subida: g.subida }));
 
 // Perfiles orientativos para explorar rápidamente cómo cambia la inflación personal
 const PERFILES = [
-  { id: 'media', nombre: 'Hogar medio', pesos: CESTA.map((g) => g.peso) },
-  { id: 'alquiler', nombre: 'Alquiler joven', pesos: [36, 22, 8, 16, 7, 4, 7] },
-  { id: 'familia', nombre: 'Familia', pesos: [20, 30, 16, 8, 6, 7, 13] },
-  { id: 'ahorrador', nombre: 'Gasto moderado', pesos: [16, 28, 10, 5, 5, 4, 32] },
+  { id: 'media', nombre: tx('Hogar medio', 'Average household'), pesos: CESTA.map((g) => g.peso) },
+  { id: 'alquiler', nombre: tx('Alquiler joven', 'Young renter'), pesos: [36, 22, 8, 16, 7, 4, 7] },
+  { id: 'familia', nombre: tx('Familia', 'Family'), pesos: [20, 30, 16, 8, 6, 7, 13] },
+  { id: 'ahorrador', nombre: tx('Gasto moderado', 'Modest spending'), pesos: [16, 28, 10, 5, 5, 4, 32] },
 ];
 ---
 
 <div
   class="calc panel"
   data-calculadora
-  data-cesta={JSON.stringify(CESTA)}
+  data-cesta={JSON.stringify(cesta)}
+  data-lang={lang}
   data-perfiles={JSON.stringify(PERFILES)}
 >
   <div class="calc__controles">
     <div class="calc__intro">
       <p class="calc__ayuda">
-        Ajusta la proporción de tu gasto mensual por grupo o elige un perfil orientativo. Los pesos se reequilibran al
-        100 %.
+        {tx(
+          'Ajusta la proporción de tu gasto mensual por grupo o elige un perfil orientativo. Los pesos se reequilibran al 100 %.',
+          'Adjust the share of your monthly spending in each group or pick a sample profile. Weights are rebalanced to 100%.',
+        )}
       </p>
-      <div class="perfiles" role="group" aria-label="Perfiles de gasto predefinidos">
+      <div class="perfiles" role="group" aria-label={tx('Perfiles de gasto predefinidos', 'Preset spending profiles')}>
         {
           PERFILES.map((p, idx) => (
             <button
@@ -44,14 +56,14 @@ const PERFILES = [
 
     <ul class="grupos">
       {
-        CESTA.map((g, i) => (
+        cesta.map((g, i) => (
           <li>
             <label for={`peso-${i}`}>
               <span class="grupos__nombre">{g.grupo}</span>
               <span class="grupos__datos">
-                <output data-peso={i}>{g.peso} %</output>
-                <span class="grupos__sube" title="Variación anual orientativa del grupo">
-                  +{fmt(g.subida)} %
+                <output data-peso={i}>{g.peso}{pc}</output>
+                <span class="grupos__sube" title={tx('Variación anual orientativa del grupo', 'Indicative annual price change for the group')}>
+                  +{fmt(g.subida)}{pc}
                 </span>
               </span>
             </label>
@@ -74,36 +86,36 @@ const PERFILES = [
   <div class="calc__resultado">
     <div class="cifras">
       <div>
-        <p class="etiqueta">Tu inflación estimada</p>
+        <p class="etiqueta">{tx('Tu inflación estimada', 'Your estimated inflation')}</p>
         <p class="cifra">
           <output data-tuya>{fmt(ipc)}</output><span>%</span>
         </p>
       </div>
       <div class="cifras__ref">
-        <p class="cifras__nombre">IPC de referencia</p>
+        <p class="cifras__nombre">{tx('IPC de referencia', 'Reference CPI')}</p>
         <p class="cifra cifra--peq">{fmt(ipc)}<span>%</span></p>
-        <p class="delta" data-delta>En línea con el IPC</p>
+        <p class="delta" data-delta>{tx('En línea con el IPC', 'In line with the CPI')}</p>
       </div>
     </div>
 
     <p class="veredicto" data-veredicto aria-live="polite">
-      Tu cesta coincide con la del hogar medio.
+      {tx('Tu cesta coincide con la del hogar medio.', 'Your basket matches the average household.')}
     </p>
 
     <div class="comparativa" aria-hidden="true">
       <div class="comparativa__fila">
-        <span class="comparativa__etiq">Tú</span>
+        <span class="comparativa__etiq">{tx('Tú', 'You')}</span>
         <div class="comparativa__pista">
           <div class="comparativa__barra" data-barra-tuya></div>
         </div>
-        <span class="comparativa__num" data-num-tuya>{fmt(ipc)} %</span>
+        <span class="comparativa__num" data-num-tuya>{fmt(ipc)}{pc}</span>
       </div>
       <div class="comparativa__fila">
-        <span class="comparativa__etiq">IPC</span>
+        <span class="comparativa__etiq">{tx('IPC', 'CPI')}</span>
         <div class="comparativa__pista">
           <div class="comparativa__barra comparativa__barra--ipc" style={`width:${(ipc / 5.5) * 100}%`}></div>
         </div>
-        <span class="comparativa__num">{fmt(ipc)} %</span>
+        <span class="comparativa__num">{fmt(ipc)}{pc}</span>
       </div>
     </div>
 
@@ -111,9 +123,13 @@ const PERFILES = [
       <div class="poder__cabeza">
         <div>
           <p class="poder__titulo">
-            Poder de compra de <strong>1.000 €</strong> en <output data-anos-texto>10 años</output>
+            {en ? (
+              <>Purchasing power of <strong>€1,000</strong> in <output data-anos-texto>10 years</output></>
+            ) : (
+              <>Poder de compra de <strong>1.000 €</strong> en <output data-anos-texto>10 años</output></>
+            )}
           </p>
-          <p class="poder__sub">Línea discontinua: evolución equivalente con el IPC medio.</p>
+          <p class="poder__sub">{tx('Línea discontinua: evolución equivalente con el IPC medio.', 'Dashed line: the same path at the average CPI.')}</p>
         </div>
         <p class="poder__valor"><output data-poder>—</output></p>
       </div>
@@ -123,13 +139,13 @@ const PERFILES = [
         min="1"
         max="30"
         value="10"
-        aria-label="Horizonte en años"
+        aria-label={tx('Horizonte en años', 'Horizon in years')}
         data-anos
         style="--pct:31%"
       />
 
       <div class="grafico" data-grafico>
-        <svg viewBox="0 0 320 124" preserveAspectRatio="none" role="img" aria-label="Evolución del poder adquisitivo">
+        <svg viewBox="0 0 320 124" preserveAspectRatio="none" role="img" aria-label={tx('Evolución del poder adquisitivo', 'Change in purchasing power')}>
           <defs>
             <linearGradient id="relleno-poder" x1="0" x2="0" y1="0" y2="1">
               <stop offset="0" stop-color="var(--calc-color)" stop-opacity="0.18"></stop>
@@ -144,23 +160,25 @@ const PERFILES = [
           <path data-linea class="grafico__linea"></path>
           <line data-guia class="grafico__guia" x1="-10" x2="-10" y1="0" y2="124"></line>
         </svg>
-        <span class="grafico__etiq-base" aria-hidden="true">1.000 €</span>
+        <span class="grafico__etiq-base" aria-hidden="true">{tx('1.000 €', '€1,000')}</span>
         <span class="grafico__marca" data-marca></span>
         <div class="grafico__tip" data-tip hidden></div>
       </div>
 
       <div class="grafico__eje" aria-hidden="true">
-        <span>Hoy</span>
-        <span>15 años</span>
-        <span>30 años</span>
+        <span>{tx('Hoy', 'Today')}</span>
+        <span>{tx('15 años', '15 years')}</span>
+        <span>{tx('30 años', '30 years')}</span>
       </div>
     </div>
   </div>
 </div>
 
 <p class="calc__fuente">
-  Pesos y variaciones por grupo orientativos, inspirados en la estructura del IPC del INE. Herramienta divulgativa, no
-  constituye asesoramiento financiero.
+  {tx(
+    'Pesos y variaciones por grupo orientativos, inspirados en la estructura del IPC del INE. Herramienta divulgativa, no constituye asesoramiento financiero.',
+    'Indicative weights and price changes by group, based on the structure of the Spanish CPI (INE). An educational tool, not financial advice.',
+  )}
 </p>
 
 <script>
@@ -179,8 +197,11 @@ const PERFILES = [
     const tip = $<HTMLElement>('[data-tip]');
     const guia = $('[data-guia]');
 
+    const en = raiz.dataset.lang === 'en';
     const fmt = (n: number, d = 1) =>
-      n.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+      n.toLocaleString(en ? 'en-GB' : 'es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const euros = (n: number) => (en ? `€${fmt(n, 0)}` : `${fmt(n, 0)} €`);
+    const pc = en ? '%' : ' %';
     const ipc = cesta.reduce((s, g) => s + (g.peso * g.subida) / 100, 0);
     let tasa = ipc;
 
@@ -213,8 +234,8 @@ const PERFILES = [
       marca.style.left = `${(x(n) / 320) * 100}%`;
       marca.style.top = `${(y(valorConTasa(tasa, n)) / 124) * 100}%`;
 
-      $('[data-anos-texto]').textContent = `${n} ${n === 1 ? 'año' : 'años'}`;
-      $('[data-poder]').textContent = `${fmt(valorConTasa(tasa, n), 0)} €`;
+      $('[data-anos-texto]').textContent = en ? `${n} ${n === 1 ? 'year' : 'years'}` : `${n} ${n === 1 ? 'año' : 'años'}`;
+      $('[data-poder]').textContent = euros(valorConTasa(tasa, n));
     };
 
     const marcarPerfilActivo = (activoId: string | null) => {
@@ -227,11 +248,11 @@ const PERFILES = [
       const total = pesos.reduce((a, b) => a + b, 0) || 1;
       tasa = pesos.reduce((s, p, i) => s + (p / total) * cesta[i].subida, 0);
 
-      pesos.forEach((p, i) => (salidas[i].textContent = `${Math.round((p / total) * 100)} %`));
+      pesos.forEach((p, i) => (salidas[i].textContent = `${Math.round((p / total) * 100)}${pc}`));
 
       const tasaStr = fmt(tasa);
       $('[data-tuya]').textContent = tasaStr;
-      $('[data-num-tuya]').textContent = `${tasaStr} %`;
+      $('[data-num-tuya]').textContent = `${tasaStr}${pc}`;
       $<HTMLElement>('[data-barra-tuya]').style.width = `${Math.min(100, (tasa / 5.5) * 100)}%`;
 
       const dif = tasa - ipc;
@@ -242,17 +263,20 @@ const PERFILES = [
 
       const deltaEl = $('[data-delta]');
       if (!alta && !baja) {
-        deltaEl.textContent = 'En línea con el IPC';
-        $('[data-veredicto]').textContent =
-          'Tu estructura de gasto se comporta prácticamente igual que la cesta media oficial.';
+        deltaEl.textContent = en ? 'In line with the CPI' : 'En línea con el IPC';
+        $('[data-veredicto]').textContent = en
+          ? 'Your spending pattern behaves almost exactly like the official average basket.'
+          : 'Tu estructura de gasto se comporta prácticamente igual que la cesta media oficial.';
       } else if (alta) {
-        deltaEl.textContent = `+${fmt(dif)} pp sobre IPC`;
-        $('[data-veredicto]').textContent =
-          `Tus precios suben ${fmt(dif)} puntos más que el IPC: el dato oficial infravalora tu pérdida de poder adquisitivo.`;
+        deltaEl.textContent = en ? `+${fmt(dif)} pp above CPI` : `+${fmt(dif)} pp sobre IPC`;
+        $('[data-veredicto]').textContent = en
+          ? `Your prices rise ${fmt(dif)} points more than the CPI: the official figure understates your loss of purchasing power.`
+          : `Tus precios suben ${fmt(dif)} puntos más que el IPC: el dato oficial infravalora tu pérdida de poder adquisitivo.`;
       } else {
-        deltaEl.textContent = `−${fmt(-dif)} pp bajo IPC`;
-        $('[data-veredicto]').textContent =
-          `Tus precios suben ${fmt(-dif)} puntos menos que el IPC: el encarecimiento te afecta menos que a la media.`;
+        deltaEl.textContent = en ? `−${fmt(-dif)} pp below CPI` : `−${fmt(-dif)} pp bajo IPC`;
+        $('[data-veredicto]').textContent = en
+          ? `Your prices rise ${fmt(-dif)} points less than the CPI: rising prices hit you less than the average.`
+          : `Tus precios suben ${fmt(-dif)} puntos menos que el IPC: el encarecimiento te afecta menos que a la media.`;
       }
 
       if (perfilId !== undefined) marcarPerfilActivo(perfilId);
@@ -286,9 +310,9 @@ const PERFILES = [
       guia.setAttribute('x2', String(gx));
       tip.hidden = false;
       tip.innerHTML =
-        `<span class="tip-anio">Año ${t}</span>` +
-        `<strong>Tú: ${fmt(valorConTasa(tasa, t), 0)} €</strong>` +
-        `<span class="tip-ipc">IPC: ${fmt(valorConTasa(ipc, t), 0)} €</span>`;
+        `<span class="tip-anio">${en ? 'Year' : 'Año'} ${t}</span>` +
+        `<strong>${en ? 'You' : 'Tú'}: ${euros(valorConTasa(tasa, t))}</strong>` +
+        `<span class="tip-ipc">${en ? 'CPI' : 'IPC'}: ${euros(valorConTasa(ipc, t))}</span>`;
       tip.style.left = `${Math.min(Math.max((t / 30) * r.width, 64), r.width - 64)}px`;
     });
 

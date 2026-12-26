@@ -3,6 +3,7 @@ titulo: "El impuesto invisible: Hacienda cobra por la parte de tu ganancia que n
 resumen: "Cuando vendes tu piso, tus acciones o cobras los intereses de un depósito, Hacienda calcula tu ganancia en euros y no descuenta la inflación. Con datos del INE, el Banco de España, la Agencia Tributaria y el Ministerio de Vivienda, he medido cuánto de lo que tributamos es solo subida de precios."
 fecha: 2026-12-15
 categoria: economia
+par: impuesto-invisible
 ---
 
 En Madrid, quien compró un piso en 2019 y lo vende hoy paga de IRPF el 36 % de lo que de verdad ha ganado, no el 22 % que dice la ley. Quien lo compró en 2007 paga 27.832 € aun habiendo perdido poder adquisitivo. Y de 2021 a 2024, los ahorradores pagaron unos 2.200 millones de euros de IRPF por intereses, en años en que el depósito medio perdió frente a la inflación.
@@ -254,7 +255,7 @@ Supuestos principales, explicados con detalle en el repositorio:
 - El IRPF se calcula con la escala del ahorro de 2026 (del 19 % al 30 %), sin gastos ni exenciones salvo donde se indica.
 - Los precios de vivienda son medias: índices a calidad constante del INE por comunidad y valores de tasación del Ministerio por ciudad. No son el precio de una vivienda concreta.
 - El IBEX 35 es el índice de precios, sin dividendos.
-- En los intereses, el IRPF se calcula al 19 %, el tipo más bajo, como cota inferior.
+- En los intereses, el IRPF se estima al 19 %, el tipo más bajo de la escala del ahorro (una estimación, no un mínimo garantizado).
 
 Cómo lo he calculado, en 30 segundos:
 

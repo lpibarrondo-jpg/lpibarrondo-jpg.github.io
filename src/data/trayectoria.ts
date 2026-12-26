@@ -68,3 +68,57 @@ export const TRAYECTORIA: Bloque[] = [
     ],
   },
 ];
+
+export const TRAYECTORIA_EN: Bloque[] = [
+  {
+    nombre: 'Education',
+    entradas: [
+      {
+        periodo: '2022 – present',
+        titulo: 'Double degree in Law and Business Administration',
+        lugar: 'Pablo de Olavide University, Seville',
+        descripcion:
+          'Five-and-a-half-year programme. Subjects of particular interest: tax law (personal income tax, VAT, corporate income tax), financial statement analysis, commercial law and information systems.',
+      },
+    ],
+  },
+  {
+    nombre: 'Projects',
+    entradas: [
+      {
+        periodo: '2025 – present',
+        titulo: 'Co-founder of Kontao',
+        lugar: 'Seville',
+        descripcion:
+          'Software that helps the self-employed manage their invoices and tax obligations. Team of four partners; I work on the tax side of the product, the legal documentation and pitches to accelerators.',
+        enlace: 'https://kontao.app',
+      },
+      {
+        periodo: '2026 – present',
+        titulo: 'Personal finance and quantitative tools',
+        lugar: 'Personal project',
+        descripcion:
+          'I manage my own personal finances and, to do so, build my own technology tools for the field: analysis of strategies with quantitative methods, backtesting and risk measurement.',
+      },
+    ],
+  },
+  {
+    nombre: 'Work experience',
+    entradas: [
+      {
+        periodo: '2022 – present',
+        titulo: 'Waiter at weddings and corporate events',
+        lugar: 'Catering company, Seville',
+        descripcion:
+          'Setup, table service and bar at weddings and company events. Combined with the double degree since the first year.',
+      },
+      {
+        periodo: '2022 – present',
+        titulo: 'Private maths tutor',
+        lugar: 'Private lessons',
+        descripcion:
+          'I have tutored the same student from the last year of primary school to the first year of upper secondary (Bachillerato): ongoing support, exam preparation and progress tracking.',
+      },
+    ],
+  },
+];

@@ -1,0 +1,16 @@
+---
+import Articulo from '../../../vistas/Articulo.astro';
+import { getArticulos } from '../../../lib/articulos';
+import { slugArticulo } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const articulos = await getArticulos('en');
+  // Ordenados del más reciente (0) al más antiguo (n-1)
+  return articulos.map((a, i) => ({
+    params: { slug: slugArticulo(a.id) },
+    props: { articulo: a, masReciente: articulos[i - 1], masAntiguo: articulos[i + 1] },
+  }));
+}
+---
+
+<Articulo {...Astro.props} lang="en" />

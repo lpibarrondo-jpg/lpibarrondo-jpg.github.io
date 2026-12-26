@@ -1,25 +1,38 @@
 ---
 import '../styles/global.css';
 import Icono from '../components/Icono.astro';
-import { SITE, CATEGORIAS, INDICADORES, INDICADORES_FECHA } from '../config';
+import { SITE, CATEGORIAS, INDICADORES, INDICADORES_FECHA, INDICADORES_FECHA_EN, type Categoria } from '../config';
 import { getArticulos } from '../lib/articulos';
+import { type Lang, textos, ruta as rutaDe, otro, CATEGORIAS_EN, urlCategoria, urlArticulo } from '../i18n';
 
 interface Props {
   titulo?: string;
   descripcion?: string;
+  lang?: Lang;
+  /** Dirección de esta misma página en el otro idioma (por defecto, su portada). */
+  alterno?: string;
 }
 
-const { titulo, descripcion = SITE.descripcion } = Astro.props;
+const { titulo, lang = 'es' } = Astro.props;
+const tx = textos(lang);
+const descripcion = Astro.props.descripcion ?? tx(SITE.descripcion, SITE.descripcionEn);
+const alterno = Astro.props.alterno ?? rutaDe('inicio', otro(lang));
 const tituloCompleto = titulo ? `${titulo} — ${SITE.nombre}` : SITE.nombre;
 const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
+const inicio = rutaDe('inicio', lang);
+const absoluta = (p: string) => new URL(p, Astro.site ?? Astro.url).href;
+const urlEs = lang === 'es' ? Astro.url.pathname : alterno;
+const urlEn = lang === 'en' ? Astro.url.pathname : alterno;
 
 const nav = [
-  { href: '/', texto: 'Inicio' },
-  { href: '/trayectoria', texto: 'Trayectoria' },
-  { href: '/articulos', texto: 'Artículos' },
-  { href: '/cv', texto: 'CV' },
+  { href: inicio, texto: tx('Inicio', 'Home') },
+  { href: rutaDe('trayectoria', lang), texto: tx('Trayectoria', 'Experience') },
+  { href: rutaDe('articulos', lang), texto: tx('Artículos', 'Articles') },
+  { href: rutaDe('cv', lang), texto: 'CV' },
 ];
-const activo = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(href));
+const activo = (href: string) =>
+  href === inicio ? ruta === inicio.replace(/\/$/, '') || ruta === '/' : ruta.startsWith(href);
+const nombreCat = (c: Categoria) => (lang === 'en' ? CATEGORIAS_EN[c] : CATEGORIAS[c]);
 const { email, linkedin, github } = SITE.enlaces;
 
 const normaliza = (t: string) =>
@@ -29,17 +42,17 @@ const normaliza = (t: string) =>
     .toLowerCase();
 
 const busqueda = [
-  ...nav.map((n) => ({ href: n.href, texto: n.texto, tipo: 'Página', icono: 'flecha' })),
-  ...Object.entries(CATEGORIAS).map(([clave, nombre]) => ({
-    href: `/articulos/categoria/${clave}`,
-    texto: nombre,
-    tipo: 'Categoría',
+  ...nav.map((n) => ({ href: n.href, texto: n.texto, tipo: tx('Página', 'Page'), icono: 'flecha' })),
+  ...(Object.keys(CATEGORIAS) as Categoria[]).map((clave) => ({
+    href: urlCategoria(clave, lang),
+    texto: nombreCat(clave),
+    tipo: tx('Categoría', 'Category'),
     icono: clave,
   })),
-  ...(await getArticulos()).map((a) => ({
-    href: `/articulos/${a.id}`,
+  ...(await getArticulos(lang)).map((a) => ({
+    href: urlArticulo(a.id, lang),
     texto: a.data.titulo,
-    tipo: CATEGORIAS[a.data.categoria],
+    tipo: nombreCat(a.data.categoria),
     icono: a.data.categoria,
     extra: a.data.resumen,
   })),
@@ -49,7 +62,7 @@ const anio = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -59,6 +72,9 @@ const anio = new Date().getFullYear();
     <meta property="og:description" content={descripcion} />
     <meta name="theme-color" content="#f2f1eb" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" hreflang="es" href={absoluta(urlEs)} />
+    <link rel="alternate" hreflang="en" href={absoluta(urlEn)} />
+    <link rel="alternate" hreflang="x-default" href={absoluta(urlEs)} />
     <script is:inline>
       document.documentElement.classList.add('js');
       try {
@@ -75,23 +91,23 @@ const anio = new Date().getFullYear();
     </script>
   </head>
   <body>
-    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <a class="saltar" href="#contenido">{tx('Saltar al contenido', 'Skip to content')}</a>
 
-    <div class="cinta" role="region" aria-label={`Indicadores económicos de referencia (${INDICADORES_FECHA})`}>
+    <div class="cinta" role="region" aria-label={tx(`Indicadores económicos de referencia (${INDICADORES_FECHA})`, `Reference economic indicators (${INDICADORES_FECHA_EN})`)}>
       <div class="cinta__pista">
         {
           [0, 1].map((copia) => (
             <ul class="cinta__lista" aria-hidden={copia === 1 ? 'true' : undefined}>
               {INDICADORES.map((i) => (
                 <li>
-                  <span class="cinta__nombre">{i.nombre}</span>
-                  <span class="cinta__valor">{i.valor}</span>
+                  <span class="cinta__nombre">{tx(i.nombre, i.nombreEn)}</span>
+                  <span class="cinta__valor">{tx(i.valor, i.valorEn)}</span>
                   <span class={`cinta__tend cinta__tend--${i.tendencia}`} aria-hidden="true">
                     {flecha[i.tendencia]}
                   </span>
                 </li>
               ))}
-              <li class="cinta__fecha">Ref. {INDICADORES_FECHA}</li>
+              <li class="cinta__fecha">Ref. {tx(INDICADORES_FECHA, INDICADORES_FECHA_EN)}</li>
             </ul>
           ))
         }
@@ -100,11 +116,11 @@ const anio = new Date().getFullYear();
 
     <header class="cabecera">
       <div class="contenedor cabecera__fila">
-        <a class="marca" href="/" aria-label={`${SITE.nombre}, inicio`}>
+        <a class="marca" href={inicio} aria-label={tx(`${SITE.nombre}, inicio`, `${SITE.nombre}, home`)}>
           <span class="lp" aria-hidden="true"><b>lp</b><i></i></span>
           <span class="marca__nombre">{SITE.nombre}</span>
         </a>
-        <nav aria-label="Principal">
+        <nav aria-label={tx('Principal', 'Main')}>
           <ul class="nav">
             {
               nav.map((item) => (
@@ -118,17 +134,29 @@ const anio = new Date().getFullYear();
           </ul>
         </nav>
         <div class="herramientas">
-          <button class="icono-boton buscar" type="button" data-abre-buscador aria-label="Buscar (Ctrl + K)">
+          <a
+            class="icono-boton idioma"
+            href={alterno}
+            hreflang={otro(lang)}
+            lang={otro(lang)}
+            aria-label={tx('Read in English', 'Leer en español')}
+            title={tx('English', 'Español')}
+          >
+            <span class:list={['idioma__op', { 'idioma__op--activa': lang === 'es' }]}>ES</span>
+            <span class="idioma__sep" aria-hidden="true">/</span>
+            <span class:list={['idioma__op', { 'idioma__op--activa': lang === 'en' }]}>EN</span>
+          </a>
+          <button class="icono-boton buscar" type="button" data-abre-buscador aria-label={tx('Buscar (Ctrl + K)', 'Search (Ctrl + K)')}>
             <Icono nombre="buscar" />
-            <span class="buscar__texto">Buscar</span>
+            <span class="buscar__texto">{tx('Buscar', 'Search')}</span>
             <kbd>⌘K</kbd>
           </button>
           <button
             class="icono-boton"
             type="button"
             data-tema
-            aria-label="Cambiar entre tema claro y oscuro"
-            title="Cambiar tema"
+            aria-label={tx('Cambiar entre tema claro y oscuro', 'Switch between light and dark theme')}
+            title={tx('Cambiar tema', 'Change theme')}
           >
             <span class="sol"><Icono nombre="sol" /></span>
             <span class="luna"><Icono nombre="luna" /></span>
@@ -145,12 +173,12 @@ const anio = new Date().getFullYear();
       <div class="contenedor">
         <div class="pie__cuerpo">
           <div class="pie__llamada">
-            <p class="etiqueta">Contacto</p>
-            <p class="pie__frase">¿Hablamos de economía, derecho o empresa?</p>
+            <p class="etiqueta">{tx('Contacto', 'Contact')}</p>
+            <p class="pie__frase">{tx('¿Hablamos de economía, derecho o empresa?', 'Shall we talk economics, law or business?')}</p>
             {
               email && (
                 <a class="boton boton--lleno" href={`mailto:${email}`}>
-                  Escribir un correo <Icono nombre="flecha" />
+                  {tx('Escribir un correo', 'Send an email')} <Icono nombre="flecha" />
                 </a>
               )
             }
@@ -158,15 +186,15 @@ const anio = new Date().getFullYear();
 
           <div class="pie__columnas">
             <div>
-              <p class="pie__col-titulo">Secciones</p>
+              <p class="pie__col-titulo">{tx('Secciones', 'Sections')}</p>
               <ul class="pie__lista">
                 {nav.map((item) => <li><a href={item.href}>{item.texto}</a></li>)}
               </ul>
             </div>
             <div>
-              <p class="pie__col-titulo">Canales</p>
+              <p class="pie__col-titulo">{tx('Canales', 'Channels')}</p>
               <ul class="pie__lista">
-                {email && <li><a href={`mailto:${email}`}>Correo electrónico</a></li>}
+                {email && <li><a href={`mailto:${email}`}>{tx('Correo electrónico', 'Email')}</a></li>}
                 {linkedin && (
                   <li>
                     <a href={linkedin} target="_blank" rel="noopener noreferrer">
@@ -190,15 +218,15 @@ const anio = new Date().getFullYear();
           <p class="pie__nombre">
             {SITE.nombre}<span> · {SITE.ciudad}</span>
           </p>
-          <p class="pie__meta">© {anio} · Derecho y Administración de Empresas</p>
+          <p class="pie__meta">© {anio} · {tx('Derecho y Administración de Empresas', 'Law and Business Administration')}</p>
         </div>
       </div>
     </footer>
 
-    <dialog id="buscador" class="buscador" aria-label="Buscador">
+    <dialog id="buscador" class="buscador" aria-label={tx('Buscador', 'Search')}>
       <div class="buscador__campo">
         <Icono nombre="buscar" />
-        <input type="search" placeholder="Busca artículos, categorías o páginas…" aria-label="Buscar" />
+        <input type="search" placeholder={tx('Busca artículos, categorías o páginas…', 'Search articles, categories or pages…')} aria-label={tx('Buscar', 'Search')} />
         <kbd>Esc</kbd>
       </div>
       <div class="buscador__lista">
@@ -211,12 +239,12 @@ const anio = new Date().getFullYear();
             </a>
           ))
         }
-        <p class="buscador__vacio" hidden>No se encontraron resultados.</p>
+        <p class="buscador__vacio" hidden>{tx('No se encontraron resultados.', 'No results found.')}</p>
       </div>
       <div class="buscador__pie" aria-hidden="true">
-        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
-        <span><kbd>↵</kbd> abrir</span>
-        <span><kbd>Esc</kbd> cerrar</span>
+        <span><kbd>↑</kbd><kbd>↓</kbd> {tx('navegar', 'navigate')}</span>
+        <span><kbd>↵</kbd> {tx('abrir', 'open')}</span>
+        <span><kbd>Esc</kbd> {tx('cerrar', 'close')}</span>
       </div>
     </dialog>
 
@@ -227,6 +255,29 @@ const anio = new Date().getFullYear();
 </html>
 
 <style>
+  .icono-boton.idioma {
+    gap: 0.2rem;
+    width: auto;
+    padding: 0 0.6rem;
+    font: 600 0.72rem/1 var(--mono);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--subtle);
+  }
+  .idioma__op--activa {
+    color: var(--ink);
+  }
+  .idioma__sep {
+    color: var(--rule-strong);
+  }
+  @media (max-width: 40rem) {
+    /* En móvil, solo el idioma al que se cambia, para que quepa en la fila del logo */
+    .idioma__op--activa,
+    .idioma__sep {
+      display: none;
+    }
+  }
+
   .saltar {
     position: absolute;
     left: -999px;

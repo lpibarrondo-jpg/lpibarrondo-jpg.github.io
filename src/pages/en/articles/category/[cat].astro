@@ -1,0 +1,16 @@
+---
+import PaginaArticulos from '../../../../components/PaginaArticulos.astro';
+import { SLUG_CATEGORIA_EN } from '../../../../i18n';
+import type { Categoria } from '../../../../config';
+
+export function getStaticPaths() {
+  return (Object.entries(SLUG_CATEGORIA_EN) as [Categoria, string][]).map(([categoria, cat]) => ({
+    params: { cat },
+    props: { categoria },
+  }));
+}
+
+const { categoria } = Astro.props;
+---
+
+<PaginaArticulos categoria={categoria} lang="en" />

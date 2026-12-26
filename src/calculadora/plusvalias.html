@@ -6,7 +6,7 @@
 <title>¿Cuánto de tu plusvalía es inflación?</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>
-  // Dentro de la portada (iframe): sin enlace de vuelta y con los enlaces abriéndose en la página principal.
+  // Dentro de la portada (iframe): sin cabecera y con los enlaces abriéndose en la página principal.
   if (new URLSearchParams(location.search).has('embebida')) {
     document.documentElement.classList.add('embebida');
     addEventListener('DOMContentLoaded', () => document.querySelectorAll('a[href]').forEach((a) => { if (!a.target) a.target = '_top'; }));
@@ -123,6 +123,7 @@ button.ghost { color: var(--ink); background: transparent; border: 1px solid var
 .firma { font: 500 11px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .volver { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
 .volver:hover { color: var(--infl); }
+.arriba { display: flex; justify-content: space-between; gap: 16px; }
 .embebida .wrap > header, .embebida .wrap::before { display: none; }
 .embebida .wrap { padding-top: 20px; }
 .embebida body { background: transparent; }
@@ -132,7 +133,7 @@ button.ghost { color: var(--ink); background: transparent; border: 1px solid var
 <body>
 <main class="wrap">
   <header>
-    <a class="volver" href="/articulos/el-impuesto-invisible/">← Volver al artículo</a>
+    <nav class="arriba"><a class="volver" href="/articulos/el-impuesto-invisible/">← Volver al artículo</a><a class="volver" href="/en/capital-gains-calculator/" hreflang="en" lang="en">English</a></nav>
     <div class="brand"><span class="lp" aria-hidden="true"><b>lp</b><i></i></span><span class="byline">Luis Pérez Ibarrondo · Sevilla</span></div>
     <p class="kicker"><span>IRPF</span><span>Vivienda</span><span>Inflación</span></p>
     <h1>¿Cuánto de tu plusvalía es <em>inflación</em>?</h1>

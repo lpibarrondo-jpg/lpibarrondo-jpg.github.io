@@ -4,55 +4,66 @@ import ListaArticulos from './ListaArticulos.astro';
 import Icono from './Icono.astro';
 import { CATEGORIAS, type Categoria } from '../config';
 import { getArticulos } from '../lib/articulos';
+import { type Lang, textos, CATEGORIAS_EN, ruta, otro, urlCategoria } from '../i18n';
 
 interface Props {
   categoria?: Categoria;
+  lang?: Lang;
 }
-const { categoria } = Astro.props;
+const { categoria, lang = 'es' } = Astro.props;
+const tx = textos(lang);
+const nombre = (c: Categoria) => (lang === 'en' ? CATEGORIAS_EN[c] : CATEGORIAS[c]);
 
-const todos = await getArticulos();
+const todos = await getArticulos(lang);
 const lista = categoria ? todos.filter((a) => a.data.categoria === categoria) : todos;
 const recuento = (c: Categoria) => todos.filter((a) => a.data.categoria === c).length;
-const titulo = categoria ? CATEGORIAS[categoria] : 'Artículos';
+const titulo = categoria ? nombre(categoria) : tx('Artículos', 'Articles');
+const alterno = categoria ? urlCategoria(categoria, otro(lang)) : ruta('articulos', otro(lang));
 ---
 
-<Base titulo={titulo}>
+<Base titulo={titulo} lang={lang} alterno={alterno}>
   <div class="contenedor">
     <header class="cabeza-pagina">
       <p class="etiqueta">
-        {categoria ? 'Categoría' : 'Archivo'} · {lista.length === 1 ? '1 texto' : `${lista.length} textos`}
+        {categoria ? tx('Categoría', 'Category') : tx('Archivo', 'Archive')} ·{' '}
+        {lang === 'en'
+          ? lista.length === 1 ? '1 piece' : `${lista.length} pieces`
+          : lista.length === 1 ? '1 texto' : `${lista.length} textos`}
       </p>
       <h1>{titulo}</h1>
       <p>
         {
           categoria
-            ? `Artículos y notas en torno a ${CATEGORIAS[categoria].toLowerCase()}.`
-            : 'Ensayos y análisis sobre economía, finanzas, empresa, política, sociedad y derecho.'
+            ? tx(`Artículos y notas en torno a ${CATEGORIAS[categoria].toLowerCase()}.`, `Articles and notes on ${CATEGORIAS_EN[categoria].toLowerCase()}.`)
+            : tx(
+                'Ensayos y análisis sobre economía, finanzas, empresa, política, sociedad y derecho.',
+                'Essays and analysis on economics, finance, business, politics, society and law.',
+              )
         }
       </p>
     </header>
 
-    <nav class="filtros" aria-label="Filtrar por categoría">
+    <nav class="filtros" aria-label={tx('Filtrar por categoría', 'Filter by category')}>
       <div class="filtros__grupo">
-        <a href="/articulos" aria-current={!categoria ? 'page' : undefined}>
-          Todos <span>{todos.length}</span>
+        <a href={ruta('articulos', lang)} aria-current={!categoria ? 'page' : undefined}>
+          {tx('Todos', 'All')} <span>{todos.length}</span>
         </a>
         {
           (Object.keys(CATEGORIAS) as Categoria[]).map((c) => (
-            <a href={`/articulos/categoria/${c}`} aria-current={categoria === c ? 'page' : undefined}>
+            <a href={urlCategoria(c, lang)} aria-current={categoria === c ? 'page' : undefined}>
               <Icono nombre={c} />
-              {CATEGORIAS[c]} <span>{recuento(c)}</span>
+              {nombre(c)} <span>{recuento(c)}</span>
             </a>
           ))
         }
       </div>
       <button class="filtros__buscar" type="button" data-abre-buscador>
-        <Icono nombre="buscar" /> Buscar
+        <Icono nombre="buscar" /> {tx('Buscar', 'Search')}
       </button>
     </nav>
 
     <div class="listado">
-      <ListaArticulos articulos={lista} />
+      <ListaArticulos articulos={lista} lang={lang} />
     </div>
   </div>
 </Base>

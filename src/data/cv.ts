@@ -15,3 +15,19 @@ export const CV = {
     'Presentaciones y pitch ante aceleradoras e inversores',
   ],
 };
+
+export const CV_EN = {
+  resumen:
+    'Final-year student of a double degree in Law and Business Administration, interested in taxation, finance and technology applied to tax compliance. Co-founder of a software startup for the self-employed.',
+  idiomas: [
+    { idioma: 'Spanish', nivel: 'Native' },
+    { idioma: 'English', nivel: 'B2' },
+  ],
+  competencias: [
+    'Tax law: personal income tax, VAT and corporate income tax',
+    'Financial statement analysis',
+    'Advanced use of generative AI and process automation',
+    'Communicating economics and tax to a general audience',
+    'Presentations and pitches to accelerators and investors',
+  ],
+};
