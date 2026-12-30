@@ -7,14 +7,14 @@ idioma: en
 par: impuesto-invisible
 ---
 
-In Madrid, someone who bought a flat in 2019 and sells it today pays 36% of what they have really gained in income tax, not the 22% the law suggests. Someone who bought it in 2007 pays €27,832 despite having lost purchasing power. And from 2021 to 2024, savers paid about €2.2 billion of income tax on interest, in years when the average deposit lost out to inflation.
+In Madrid, someone who bought a flat in 2019 and sells it today pays 36% of what they have really gained in income tax, not the 22% you get when it is measured against the gain in euros. Someone who bought it in 2007 pays €27,832 despite having lost purchasing power. And from 2021 to 2024, savers paid about €2.2 billion of income tax on interest, in years when the average deposit lost out to inflation.
 
 All the data, the code and the methodology are in a [public repository](https://github.com/lpibarrondo-jpg/plusvalias-inflacion-datos), so anyone can check them. And if you want to know how it affects you, **[run the numbers for your own home with this calculator](/en/capital-gains-calculator/)**: in a minute you will see how much of your gain is inflation and how much income tax you would pay on it.
 
 **In five lines**
 
 - When you sell a flat or shares, or collect interest, Spain's personal income tax (IRPF) taxes the gain in euros, without deducting inflation. Since 2015 it no longer does so for property either, except in the Basque Country.
-- For a flat bought in a normal year (2013, 2016, 2019 or 2022) in one of Spain's 15 largest cities, using average appraised values and no exemptions, income tax takes at least 26% of the real gain, and between 30% and 38% in the typical city, not the 19-23% set by the tax scale. Someone who bought in 2007 can end up paying tax on a loss.
+- For a flat bought in a normal year (2013, 2016, 2019 or 2022) in one of Spain's 15 largest cities, using average appraised values and no exemptions, income tax takes at least 26% of the real gain, and between 30% and 38% in the typical city. Measured against the gain in euros, in those same cases, it is 21% to 23%. Someone who bought in 2007 can end up paying tax on a loss.
 - On the stock market (IBEX 35 without dividends, investing every month of the purchase year), income tax never falls below 23% of the real gain, whichever year since 1995 you bought in. With Treasury bills, in 31 of 41 auctions since 2022 the saver ended up losing purchasing power after tax.
 - From 2021 to 2024, about €2.2 billion of income tax was paid on interest (calculated at 19%) in years when the average deposit was losing to inflation, and 55 in every 100 tax returns with interest come from incomes of €30,000 or less.
 - It is constitutional (Constitutional Court ruling 67/2023). Fixing it would require deducting inflation from the gain, not lowering the rates.
@@ -37,13 +37,13 @@ The tax agency does not see it that way. Income tax looks at euros, not at what 
 
 And that is before costs. The law allows the taxes and costs of the purchase (around 10%) to be added to the purchase price, and the costs of the sale (around 3%) to be subtracted from the sale price. With them, the taxable gain falls to €82,114 and the income tax to €17,766. But the real loss grows to about €77,000, because the costs are also money the seller never gets back. On top of that there is the municipal capital gains tax (*plusvalía municipal*), paid to the town hall and not included in these figures.
 
-You do not need to have bought at the height of the bubble. If the same flat was bought in 2019 for €260,458, the gain is real, but much of it is inflation. The income tax comes to €38,673. On paper, the savings income scale charges between 19% and 23% on that amount. Of what the seller has really gained, the tax agency takes 36%. Including purchase and sale costs, 49%.
+You do not need to have bought at the height of the bubble. If the same flat was bought in 2019 for €260,458, the gain is real, but much of it is inflation. The income tax comes to €38,673. The savings income scale has five bands: 19% up to €6,000, 21% up to €50,000, 23% up to €200,000, 27% up to €300,000 and 30% above that. As each band only taxes its own slice, a gain of €173,014 reaches the 23% band and pays 22% on average. Of what the seller has really gained, the tax agency takes 36%. Including purchase and sale costs, 49%.
 
-> **Chart 2.** On paper, income tax takes 19-23%. Of what you really gain, much more.
+> **Chart 2.** Of the gain in euros, income tax takes 19-23% in these cases. Of the real gain, much more.
 
 [![Income tax as a share of the real gain in 15 cities by year of purchase](/en/articles/the-invisible-tax/chart-02.png)](/en/articles/the-invisible-tax/chart-02.png)
 
-The chart repeats the calculation for 15 large cities and six purchase years. The orange cells are sales where the price rises in euros but by less than inflation: the seller loses and pays. For those who bought in 2007 this happens in 11 of the 15 cities; in three others the flat is worth fewer euros today than then, so there is no gain and no tax, and in Palma a real gain of just €1,265 pays €21,560. For those who bought in 2010, it happens in 10 of the 15. In the remaining cells, income tax almost always takes between a quarter and a half of the real gain, with peaks of 65% to 93%, far above the rate the law sets. And for those who bought in 2013, 2016, 2019 or 2022, well away from the bubble, it does not fall below 26% in any of the 15 cities, when on paper the rate is between 21% and 23%.
+The chart repeats the calculation for 15 large cities and six purchase years. The orange cells are sales where the price rises in euros but by less than inflation: the seller loses and pays. For those who bought in 2007 this happens in 11 of the 15 cities; in three others the flat is worth fewer euros today than then, so there is no gain and no tax, and in Palma a real gain of just €1,265 pays €21,560. For those who bought in 2010, it happens in 10 of the 15. In the remaining cells, income tax almost always takes between a quarter and a half of the real gain, with peaks of 65% to 93%, far above its share of the gain in euros. And for those who bought in 2013, 2016, 2019 or 2022, well away from the bubble, it does not fall below 26% in any of the 15 cities, when it takes between 21% and 23% of the gain in euros.
 
 An important caveat: these are average appraised values for each city, not the price of your flat. That is why you can run the numbers with your own figures in the [calculator](/en/capital-gains-calculator/).
 

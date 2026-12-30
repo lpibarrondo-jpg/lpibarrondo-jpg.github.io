@@ -6,14 +6,14 @@ categoria: economia
 par: impuesto-invisible
 ---
 
-En Madrid, quien compró un piso en 2019 y lo vende hoy paga de IRPF el 36 % de lo que de verdad ha ganado, no el 22 % que dice la ley. Quien lo compró en 2007 paga 27.832 € aun habiendo perdido poder adquisitivo. Y de 2021 a 2024, los ahorradores pagaron unos 2.200 millones de euros de IRPF por intereses, en años en que el depósito medio perdió frente a la inflación.
+En Madrid, quien compró un piso en 2019 y lo vende hoy paga de IRPF el 36 % de lo que de verdad ha ganado, no el 22 % que sale al calcularlo sobre la ganancia en euros. Quien lo compró en 2007 paga 27.832 € aun habiendo perdido poder adquisitivo. Y de 2021 a 2024, los ahorradores pagaron unos 2.200 millones de euros de IRPF por intereses, en años en que el depósito medio perdió frente a la inflación.
 
 Todos los datos, el código y la metodología están en un [repositorio público](https://github.com/lpibarrondo-jpg/plusvalias-inflacion-datos), para que cualquiera pueda comprobarlos. Y si quieres saber cuánto te afecta a ti, **[haz la cuenta con tu propia casa en esta calculadora](/calculadora-plusvalias/)**: en un minuto ves qué parte de tu ganancia es inflación y cuánto IRPF pagarías por ella.
 
 **En cinco líneas**
 
 - Al vender un piso o unas acciones, o al cobrar intereses, el IRPF grava la ganancia en euros, sin descontar la inflación. Desde 2015 tampoco lo hace con los inmuebles, salvo en el País Vasco.
-- Con un piso comprado en un año normal (2013, 2016, 2019 o 2022) en una de las 15 mayores ciudades, con valores medios de tasación y sin exenciones, el IRPF se lleva como mínimo el 26 % de la ganancia real, y en la ciudad típica entre el 30 % y el 38 %, no el 19-23 % que marca la escala. Quien compró en 2007 puede pagar habiendo perdido.
+- Con un piso comprado en un año normal (2013, 2016, 2019 o 2022) en una de las 15 mayores ciudades, con valores medios de tasación y sin exenciones, el IRPF se lleva como mínimo el 26 % de la ganancia real, y en la ciudad típica entre el 30 % y el 38 %. Sobre la ganancia en euros, en esos mismos casos, es del 21 % al 23 %. Quien compró en 2007 puede pagar habiendo perdido.
 - En bolsa (IBEX 35 sin dividendos, invirtiendo cada mes del año de compra), el IRPF nunca baja del 23 % de la ganancia real, compres el año que compres desde 1995. Con las Letras del Tesoro, en 31 de 41 subastas desde 2022 el ahorrador acabó perdiendo poder adquisitivo tras pagar.
 - De 2021 a 2024 se pagaron unos 2.200 millones de IRPF por intereses (calculados al 19 %) en años en que el depósito medio perdía frente a la inflación, y 55 de cada 100 declaraciones con intereses son de rentas de 30.000 € o menos.
 - Es constitucional (STC 67/2023). Corregirlo exigiría descontar la inflación de la ganancia, no bajar los tipos.
@@ -36,13 +36,13 @@ Hacienda no lo ve así. El IRPF mira los euros, no lo que valen, y trata esos 12
 
 Y eso sin contar gastos. La ley permite sumar al precio de compra los impuestos y gastos de la compra (en torno a un 10 %) y restar del de venta los de la venta (alrededor de un 3 %). Con ellos, la ganancia fiscal baja a 82.114 € y el IRPF, a 17.766 €. Pero la pérdida real se agranda hasta unos 77.000 €, porque los gastos también son dinero que el vendedor no recupera. Y aparte queda la plusvalía municipal, que se paga al ayuntamiento y no entra en estas cuentas.
 
-No hace falta haber comprado en la burbuja. Si el mismo piso se compró en 2019 por 260.458 €, la ganancia es real, pero buena parte de ella es inflación. El IRPF son 38.673 €. Sobre el papel, el tipo de la escala del ahorro va del 19 % al 23 % para esa cantidad. Sobre lo que el vendedor ha ganado de verdad, Hacienda se lleva el 36 %. Con los gastos de compra y venta, el 49 %.
+No hace falta haber comprado en la burbuja. Si el mismo piso se compró en 2019 por 260.458 €, la ganancia es real, pero buena parte de ella es inflación. El IRPF son 38.673 €. La escala del ahorro tiene cinco tramos: 19 % hasta 6.000 €, 21 % hasta 50.000 €, 23 % hasta 200.000 €, 27 % hasta 300.000 € y 30 % a partir de ahí. Como cada tramo grava solo su parte, una ganancia de 173.014 € llega hasta el del 23 % y paga de media un 22 %. Sobre lo que el vendedor ha ganado de verdad, Hacienda se lleva el 36 %. Con los gastos de compra y venta, el 49 %.
 
-> **Gráfico 2.** Sobre el papel, el IRPF cobra un 19-23 %. Sobre lo que de verdad ganas, mucho más.
+> **Gráfico 2.** Sobre la ganancia en euros, el IRPF supone un 19-23 % en estos casos. Sobre la ganancia real, mucho más.
 
 [![IRPF sobre la ganancia real en 15 ciudades según el año de compra](/articulos/el-impuesto-invisible/grafico-02.png)](/articulos/el-impuesto-invisible/grafico-02.png)
 
-El gráfico repite la cuenta en 15 grandes ciudades y para seis años de compra. Las casillas naranjas son ventas en las que el precio sube en euros pero menos que la inflación: el vendedor pierde y paga. Para quien compró en 2007 pasa en 11 de las 15 ciudades; en otras tres el piso vale hoy menos euros que entonces, así que no hay ganancia ni IRPF, y en Palma una ganancia real de apenas 1.265 € paga 21.560 €. Para quien compró en 2010, pasa en 10 de las 15. En el resto de casillas, el IRPF se lleva casi siempre entre un cuarto y la mitad de la ganancia real, con picos del 65 % al 93 %, muy por encima del tipo que dice la ley. Y para quien compró en 2013, 2016, 2019 o 2022, lejos de la burbuja, no baja del 26 % en ninguna de las 15 ciudades, cuando sobre el papel el tipo está entre el 21 % y el 23 %.
+El gráfico repite la cuenta en 15 grandes ciudades y para seis años de compra. Las casillas naranjas son ventas en las que el precio sube en euros pero menos que la inflación: el vendedor pierde y paga. Para quien compró en 2007 pasa en 11 de las 15 ciudades; en otras tres el piso vale hoy menos euros que entonces, así que no hay ganancia ni IRPF, y en Palma una ganancia real de apenas 1.265 € paga 21.560 €. Para quien compró en 2010, pasa en 10 de las 15. En el resto de casillas, el IRPF se lleva casi siempre entre un cuarto y la mitad de la ganancia real, con picos del 65 % al 93 %, muy por encima de lo que supone sobre la ganancia en euros. Y para quien compró en 2013, 2016, 2019 o 2022, lejos de la burbuja, no baja del 26 % en ninguna de las 15 ciudades, cuando sobre la ganancia en euros supone entre el 21 % y el 23 %.
 
 Un aviso importante: son valores de tasación medios de cada ciudad, no el precio de tu piso. Por eso, puedes hacer la cuenta con tus propias cifras en la [calculadora](/calculadora-plusvalias/).
 
