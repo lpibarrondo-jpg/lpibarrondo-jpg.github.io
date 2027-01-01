@@ -10,8 +10,10 @@ repo = pathlib.Path(sys.argv[1]) / "calculadora"
 web = pathlib.Path(__file__).resolve().parents[1] / "src" / "calculadora"
 
 VERSIONES = [
-    ("index.html", "plusvalias.html", "/articulos/el-impuesto-invisible/", "← Volver al artículo", "/en/capital-gains-calculator/", "en", "English"),
-    ("index_en.html", "plusvalias-en.html", "/en/articles/the-invisible-tax/", "← Back to the article", "/calculadora-plusvalias/", "es", "Español"),
+    ("index.html", "plusvalias.html", "/articulos/el-impuesto-invisible/", "← Volver al artículo", "/en/capital-gains-calculator/", "en", "English",
+     "Esta página cuenta las visitas y el uso de la calculadora sin cookies ni identificar a nadie, con GoatCounter. Las cifras que escribes no salen de tu navegador."),
+    ("index_en.html", "plusvalias-en.html", "/en/articles/the-invisible-tax/", "← Back to the article", "/calculadora-plusvalias/", "es", "Español",
+     "This page counts visits and calculator use without cookies and without identifying anyone, using GoatCounter. The figures you type never leave your browser."),
 ]
 
 CABEZA = """<link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,7 +23,8 @@ CABEZA = """<link rel="icon" href="/favicon.svg" type="image/svg+xml">
     document.documentElement.classList.add('embebida');
     addEventListener('DOMContentLoaded', () => document.querySelectorAll('a[href]').forEach((a) => { if (!a.target) a.target = '_top'; }));
   }
-</script>"""
+</script>
+<script defer src="/medicion.js"></script>"""
 
 CSS = """.volver { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
 .volver:hover { color: var(--infl); }
@@ -37,11 +40,12 @@ def una(s, a, b):
     return s.replace(a, b)
 
 
-for origen, destino, articulo, volver, otra, otra_lang, otra_txt in VERSIONES:
+for origen, destino, articulo, volver, otra, otra_lang, otra_txt, privacidad in VERSIONES:
     s = (repo / origen).read_text(encoding="utf-8")
     s = una(s, "</title>", "</title>\n" + CABEZA)
     s = una(s, "@media (prefers-reduced-motion: reduce)", CSS)
     s = una(s, "  <header>\n", f'  <header>\n    <nav class="arriba"><a class="volver" href="{articulo}">{volver}</a>'
               f'<a class="volver" href="{otra}" hreflang="{otra_lang}" lang="{otra_lang}">{otra_txt}</a></nav>\n')
+    s = una(s, '    <p class="firma">', f'    <p>{privacidad}</p>\n    <p class="firma">')
     (web / destino).write_text(s, encoding="utf-8")
     print("src/calculadora/" + destino)

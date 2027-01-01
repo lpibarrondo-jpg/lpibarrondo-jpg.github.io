@@ -89,6 +89,7 @@ const anio = new Date().getFullYear();
         if (meta) meta.setAttribute('content', oscuro ? '#0f0f0e' : '#f2f1eb');
       } catch {}
     </script>
+    <script is:inline defer src="/medicion.js"></script>
   </head>
   <body>
     <a class="saltar" href="#contenido">{tx('Saltar al contenido', 'Skip to content')}</a>
@@ -220,6 +221,10 @@ const anio = new Date().getFullYear();
           </p>
           <p class="pie__meta">© {anio} · {tx('Derecho y Administración de Empresas', 'Law and Business Administration')}</p>
         </div>
+        <p class="pie__privacidad">
+          {tx('Esta web cuenta las visitas sin cookies ni identificar a nadie, con', 'This site counts visits without cookies and without identifying anyone, using')}{' '}
+          <a href="https://www.goatcounter.com" target="_blank" rel="noopener noreferrer">GoatCounter</a>.
+        </p>
       </div>
     </footer>
 
@@ -593,6 +598,14 @@ const anio = new Date().getFullYear();
     border-top: 1px solid var(--rule);
     font-family: var(--mono);
     font-size: 0.76rem;
+  }
+  .pie__privacidad {
+    margin-top: 0.9rem;
+    color: var(--subtle);
+    font-size: 0.8rem;
+  }
+  .pie__privacidad a {
+    color: inherit;
   }
   .pie__nombre {
     color: var(--ink);
